@@ -1,5 +1,6 @@
 -- =====================================================================
 -- SUBAYBAY  -  OPTIONAL demo / test data  (run AFTER schema.sql + seed_accounts.sql)
+-- Run it ONCE on a fresh schema; re-running duplicates the demo rows.
 -- ---------------------------------------------------------------------
 -- FOR TESTING ONLY.  Do NOT import this on your live InfinityFree site.
 -- All people, phone numbers and e-mails below are FICTIONAL.
@@ -12,6 +13,7 @@
 
 SET NAMES utf8mb4;
 SET @now = NOW();
+SET @admin = (SELECT id FROM users WHERE username = 'superadmin');
 
 -- Officials: every barangay has a captain for the current and previous term;
 -- Binanuaan and Poblacion have a full council.
@@ -87,18 +89,18 @@ INSERT INTO officials (barangay_id, full_name, position, committee, rank_no, ter
 
 -- Activities (A1..A5) covering Monthly, Weekly, Yearly, and Normal frequencies
 INSERT INTO activities (title, description, frequency, period_label, deadline_at, cutoff_at, status, recurrence_anchor_day, recurrence_next_created, created_by) VALUES
-  ('Monthly Accomplishment Report', 'Summary of programs, projects and activities completed during the month. Attach the signed narrative report and photo documentation.', 'MONTHLY', DATE_FORMAT(DATE_SUB(@now, INTERVAL 1 MONTH),'%M %Y'), TIMESTAMP(DATE(DATE_ADD(@now, INTERVAL -35 DAY)), '17:00:00'), TIMESTAMP(DATE(DATE_ADD(@now, INTERVAL -28 DAY)), '17:00:00'), 'closed', DAY(DATE_ADD(@now, INTERVAL -35 DAY)), 1, 1),
-  ('Waste Collection Report', 'Monthly solid-waste collection and MRF diversion log, signed by the Barangay Captain.', 'MONTHLY', DATE_FORMAT(@now,'%M %Y'), TIMESTAMP(DATE(DATE_ADD(@now, INTERVAL 5 DAY)), '17:00:00'), TIMESTAMP(DATE(DATE_ADD(@now, INTERVAL 12 DAY)), '17:00:00'), 'open', DAY(DATE_ADD(@now, INTERVAL 5 DAY)), 0, 1),
-  ('Peace and Order Council Minutes', 'Weekly BPOC monitoring log and meeting minutes with the attendance sheet.', 'WEEKLY', CONCAT('Week of ', DATE_FORMAT(@now,'%b %e, %Y')), TIMESTAMP(DATE(DATE_ADD(@now, INTERVAL -2 DAY)), '17:00:00'), TIMESTAMP(DATE(DATE_ADD(@now, INTERVAL 5 DAY)), '17:00:00'), 'open', DAY(DATE_ADD(@now, INTERVAL -2 DAY)), 0, 1),
-  ('Annual Financial Utilization', 'Yearly statement of Barangay fund utilization, with the Treasurer''s certification.', 'YEARLY', CAST(YEAR(@now) AS CHAR), TIMESTAMP(DATE(DATE_ADD(@now, INTERVAL 20 DAY)), '17:00:00'), TIMESTAMP(DATE(DATE_ADD(@now, INTERVAL 27 DAY)), '17:00:00'), 'open', DAY(DATE_ADD(@now, INTERVAL 20 DAY)), 0, 1),
-  ('Clean-up Drive Report', 'One-time barangay clean-up drive documentation: geo-tagged before/after photos and attendance.', 'NORMAL', DATE_FORMAT(DATE_SUB(@now, INTERVAL 2 MONTH),'%M %Y'), TIMESTAMP(DATE(DATE_ADD(@now, INTERVAL -65 DAY)), '17:00:00'), TIMESTAMP(DATE(DATE_ADD(@now, INTERVAL -58 DAY)), '17:00:00'), 'open', DAY(DATE_ADD(@now, INTERVAL -65 DAY)), 0, 1);
-SET @a1 = LAST_INSERT_ID();
-SET @a2 = @a1 + 1;
-SET @a3 = @a1 + 2;
-SET @a4 = @a1 + 3;
-SET @a5 = @a1 + 4;
+  ('Monthly Accomplishment Report', 'Summary of programs, projects and activities completed during the month. Attach the signed narrative report and photo documentation.', 'MONTHLY', DATE_FORMAT(DATE_SUB(@now, INTERVAL 1 MONTH),'%M %Y'), TIMESTAMP(DATE(DATE_ADD(@now, INTERVAL -35 DAY)), '17:00:00'), TIMESTAMP(DATE(DATE_ADD(@now, INTERVAL -28 DAY)), '17:00:00'), 'closed', DAY(DATE_ADD(@now, INTERVAL -35 DAY)), 1, @admin),
+  ('Waste Collection Report', 'Monthly solid-waste collection and MRF diversion log, signed by the Barangay Captain.', 'MONTHLY', DATE_FORMAT(@now,'%M %Y'), TIMESTAMP(DATE(DATE_ADD(@now, INTERVAL 5 DAY)), '17:00:00'), TIMESTAMP(DATE(DATE_ADD(@now, INTERVAL 12 DAY)), '17:00:00'), 'open', DAY(DATE_ADD(@now, INTERVAL 5 DAY)), 0, @admin),
+  ('Peace and Order Council Minutes', 'Weekly BPOC monitoring log and meeting minutes with the attendance sheet.', 'WEEKLY', CONCAT('Week of ', DATE_FORMAT(@now,'%b %e, %Y')), TIMESTAMP(DATE(DATE_ADD(@now, INTERVAL -2 DAY)), '17:00:00'), TIMESTAMP(DATE(DATE_ADD(@now, INTERVAL 5 DAY)), '17:00:00'), 'open', DAY(DATE_ADD(@now, INTERVAL -2 DAY)), 0, @admin),
+  ('Annual Financial Utilization', 'Yearly statement of Barangay fund utilization, with the Treasurer''s certification.', 'YEARLY', CAST(YEAR(@now) AS CHAR), TIMESTAMP(DATE(DATE_ADD(@now, INTERVAL 20 DAY)), '17:00:00'), TIMESTAMP(DATE(DATE_ADD(@now, INTERVAL 27 DAY)), '17:00:00'), 'open', DAY(DATE_ADD(@now, INTERVAL 20 DAY)), 0, @admin),
+  ('Clean-up Drive Report', 'One-time barangay clean-up drive documentation: geo-tagged before/after photos and attendance.', 'NORMAL', DATE_FORMAT(DATE_SUB(@now, INTERVAL 2 MONTH),'%M %Y'), TIMESTAMP(DATE(DATE_ADD(@now, INTERVAL -65 DAY)), '17:00:00'), TIMESTAMP(DATE(DATE_ADD(@now, INTERVAL -58 DAY)), '17:00:00'), 'open', DAY(DATE_ADD(@now, INTERVAL -65 DAY)), 0, @admin);
+SET @a1 = (SELECT id FROM activities WHERE title = 'Monthly Accomplishment Report');
+SET @a2 = (SELECT id FROM activities WHERE title = 'Waste Collection Report');
+SET @a3 = (SELECT id FROM activities WHERE title = 'Peace and Order Council Minutes');
+SET @a4 = (SELECT id FROM activities WHERE title = 'Annual Financial Utilization');
+SET @a5 = (SELECT id FROM activities WHERE title = 'Clean-up Drive Report');
 
--- Assignments: A1,A2,A3,A5 -> all 15 barangays; A4 (quarterly) -> the first 10
+-- Assignments: A1,A2,A3,A5 -> all 15 barangays; A4 (yearly) -> the first 10
 INSERT INTO activity_barangays (activity_id, barangay_id)
   SELECT a.id, b.id FROM activities a CROSS JOIN barangays b
   WHERE a.id IN (@a1, @a2, @a3, @a5) OR (a.id = @a4 AND b.id <= 10);
@@ -131,15 +133,15 @@ INSERT INTO submission_events (submission_id, event_type, actor_id, remarks, cre
   SELECT s.id, 'captain_returned', (SELECT id FROM users WHERE role='captain' AND barangay_id = s.barangay_id), s.captain_remarks, s.captain_reviewed_at
   FROM submissions s WHERE s.status = 'returned';
 INSERT INTO submission_events (submission_id, event_type, actor_id, remarks, created_at)
-  SELECT id, IF(status = 'confirmed','dilg_confirmed','dilg_denied'), 1, dilg_remarks, dilg_reviewed_at
+  SELECT id, IF(status = 'confirmed','dilg_confirmed','dilg_denied'), @admin, dilg_remarks, dilg_reviewed_at
   FROM submissions WHERE status IN ('confirmed','denied');
 
 -- Announcements: public, for all barangays, targeted, and a draft
 INSERT INTO updates (title, body, for_barangays, for_public, status, created_by, published_at) VALUES
-  ('Reporting calendar update', 'The reporting calendar for this quarter is now available. Barangays are reminded that reports must be submitted on or before the deadline to earn full points.', 1, 1, 'published', 1, DATE_SUB(@now, INTERVAL 3 DAY)),
-  ('Updated documentation guidelines', 'Please attach geotagged before-and-after photos, merged into a single signed PDF, for all environmental compliance submissions.', 1, 0, 'published', 1, DATE_SUB(@now, INTERVAL 10 DAY)),
-  ('Orientation on public compliance summaries', 'A community orientation on how on-time, late and unvalidated submissions appear in the public summaries will be held at the municipal office.', 0, 1, 'published', 1, DATE_SUB(@now, INTERVAL 40 DAY)),
-  ('Reminder for Binanuaan and Poblacion', 'Please coordinate with the DILG office regarding the pending council rosters.', 1, 0, 'published', 1, DATE_SUB(@now, INTERVAL 5 DAY)),
-  ('Draft: Year-end reporting schedule', 'Draft schedule - not yet published.', 1, 0, 'draft', 1, NULL);
+  ('Reporting calendar update', 'The reporting calendar for this quarter is now available. Barangays are reminded that reports must be submitted on or before the deadline to earn full points.', 1, 1, 'published', @admin, DATE_SUB(@now, INTERVAL 3 DAY)),
+  ('Updated documentation guidelines', 'Please attach geotagged before-and-after photos, merged into a single signed PDF, for all environmental compliance submissions.', 1, 0, 'published', @admin, DATE_SUB(@now, INTERVAL 10 DAY)),
+  ('Orientation on public compliance summaries', 'A community orientation on how on-time, late and unvalidated submissions appear in the public summaries will be held at the municipal office.', 0, 1, 'published', @admin, DATE_SUB(@now, INTERVAL 40 DAY)),
+  ('Reminder for Binanuaan and Poblacion', 'Please coordinate with the DILG office regarding the pending council rosters.', 1, 0, 'published', @admin, DATE_SUB(@now, INTERVAL 5 DAY)),
+  ('Draft: Year-end reporting schedule', 'Draft schedule - not yet published.', 1, 0, 'draft', @admin, NULL);
 SET @u4 = (SELECT id FROM updates WHERE title = 'Reminder for Binanuaan and Poblacion');
 INSERT INTO update_recipients (update_id, barangay_id) VALUES (@u4, 1), (@u4, 8);

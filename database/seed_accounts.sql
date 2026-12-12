@@ -7,6 +7,9 @@
 --                      e.g. captain_poblacion, secretary_santonino
 --   Starting password: ChangeMe@2026   (every account)
 --
+-- Safe to re-run: accounts that already exist (same username) are left
+-- untouched, so it never resets a password someone has already changed.
+--
 -- Every account is flagged must_change_password = 1, so when
 -- api/config.php has 'env' => 'production' the user is forced to pick a
 -- new password on first sign-in. On a public site, sign in as
@@ -47,4 +50,5 @@ INSERT INTO users (username, password_hash, full_name, email, role, barangay_id,
   ('captain_santaelena', '$2y$10$dowqBFAVvrvL/DyuVzbOj.bu/koUeBG2mmzpBBoJ/GwJV4K9vzzum', 'Brgy. Captain - Santa Elena', NULL, 'captain', 14, 'active', 1),
   ('secretary_santaelena', '$2y$10$ZItpiYmAVzxoXoeQ0EY97.TuOkPvVuIyLc0twIVnnP1iYIZVMH5yi', 'Brgy. Secretary - Santa Elena', NULL, 'secretary', 14, 'active', 1),
   ('captain_santonino', '$2y$10$.nk7AeMTZrb.EO72l1j/g.TwOfEfmE5tAPNPZx/LUxa11ZnP5Kh6q', 'Brgy. Captain - Santo Niño', NULL, 'captain', 15, 'active', 1),
-  ('secretary_santonino', '$2y$10$XuJ3uqtgiJmkCNFuwgi5PuW9WbuKOj1nB4iqNRCTSWGt1Ih0VkJmi', 'Brgy. Secretary - Santo Niño', NULL, 'secretary', 15, 'active', 1);
+  ('secretary_santonino', '$2y$10$XuJ3uqtgiJmkCNFuwgi5PuW9WbuKOj1nB4iqNRCTSWGt1Ih0VkJmi', 'Brgy. Secretary - Santo Niño', NULL, 'secretary', 15, 'active', 1)
+ON DUPLICATE KEY UPDATE username = username;

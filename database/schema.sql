@@ -12,6 +12,8 @@
 -- This file only creates tables and the 15 barangays (reference data the
 -- system cannot work without). Accounts come from seed_accounts.sql.
 -- Safe to re-run: it drops and recreates the tables (all data is lost!).
+--
+-- Import order : schema.sql -> seed_accounts.sql -> (optional) seed_demo.sql
 -- =====================================================================
 
 SET NAMES utf8mb4;
@@ -65,17 +67,23 @@ CREATE TABLE users (
   CONSTRAINT fk_users_barangay FOREIGN KEY (barangay_id) REFERENCES barangays (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- ---------------------------------------------------------------------
+-- account_creation_requests : a barangay asks the Super Admin to create
+--   the missing Captain / Secretary account for its position
+-- ---------------------------------------------------------------------
 CREATE TABLE account_creation_requests (
-  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  barangay_id INT UNSIGNED NOT NULL,
-  role ENUM('captain','secretary') NOT NULL,
-  full_name VARCHAR(120) NOT NULL,
-  requested_by INT UNSIGNED NULL,
-  status ENUM('pending','fulfilled','declined') NOT NULL DEFAULT 'pending',
-  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  barangay_id   INT UNSIGNED NOT NULL,
+  role          ENUM('captain','secretary') NOT NULL,
+  full_name     VARCHAR(120) NOT NULL,
+  requested_by  INT UNSIGNED NULL,
+  status        ENUM('pending','fulfilled','declined') NOT NULL DEFAULT 'pending',
+  created_at    TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
   KEY idx_request_position (barangay_id, role, status),
-  CONSTRAINT fk_account_request_barangay FOREIGN KEY (barangay_id) REFERENCES barangays(id),
-  CONSTRAINT fk_account_request_user FOREIGN KEY (requested_by) REFERENCES users(id) ON DELETE SET NULL
+  KEY idx_request_user (requested_by),
+  CONSTRAINT fk_account_request_barangay FOREIGN KEY (barangay_id) REFERENCES barangays (id),
+  CONSTRAINT fk_account_request_user FOREIGN KEY (requested_by) REFERENCES users (id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ---------------------------------------------------------------------
@@ -125,7 +133,7 @@ CREATE TABLE activities (
   title                    VARCHAR(150) NOT NULL,
   description              TEXT         NOT NULL,
   attachment_name          VARCHAR(255) NULL,
-  attachment_path          CHAR(32) NULL,
+  attachment_path          VARCHAR(80)  NULL,                   -- random name inside api/storage/uploads
   frequency                ENUM('MONTHLY','WEEKLY','YEARLY','NORMAL') NOT NULL,
   period_label             VARCHAR(60)  NOT NULL,               -- e.g. "November 2026", "Week of Nov 2, 2026", "2026"
   deadline_at              DATETIME     NOT NULL,
