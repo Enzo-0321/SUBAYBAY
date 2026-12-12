@@ -1,5 +1,7 @@
 # SUBAYBAY — Barangay Report Monitoring System
 
+**Live site:** <https://subaybay-a8ws.ethiodeploy.app/> · public viewer: <https://subaybay-a8ws.ethiodeploy.app/viewer/viewer.html>
+
 DILG Municipal Office of **Talisay, Camarines Norte**. Barangay secretaries submit
 required reports, barangay captains approve them, and the DILG office confirms them,
 scores each barangay, and publishes announcements and rankings.
@@ -9,22 +11,30 @@ scores each barangay, and publishes announcements and rankings.
 | Frontend | Plain HTML + CSS + JavaScript (no build step)                    |
 | Backend  | **Plain PHP 7.4+** (PDO, no framework, no Composer)              |
 | Database | **MySQL** (viewable in phpMyAdmin)                     |
-| Hosting  | XAMPP for development, **InfinityFree** (free tier) for production |
+| Hosting  | XAMPP for development, **EthioDeploy** for production |
 
 > **What changed from the previous version:** Node.js + Express + SQLite were replaced by PHP + MySQL.
 > All mock/hardcoded data was removed. Every number, table row, dropdown and announcement now
 > comes from the database. Credentials and report records are never stored in browser storage.
 > A non-sensitive session-change timestamp is used to notify other open tabs after sign-in or sign-out.
 
-## Latest database upgrade (existing installations)
+## Database files
 
-Select the existing `subaybay_db` in phpMyAdmin and import `database/recurrence_end_date_migration.sql`.
-This adds the nullable `activities.recurrence_end_date` column without deleting records. The migration is safe to rerun.
-New recurring activities require an inclusive ending date; existing schedules retain their prior behavior until edited.
-The next scheduled occurrence is generated on a subsequent system request after the previous cut-off, only if its deadline is within the ending date.
-Fresh installations already have this column in `database/schema.sql`. **Do not reimport schema.sql over an existing database.**
-Keep `database/account_requests_migration.sql` for installations that have not applied the previous account-request upgrade.
-The Secretary account-creation control is removed; previous requests are retained for Super Admin review.
+`database/` contains exactly three SQL files. Everything from earlier upgrade scripts
+(recurrence end date, activity attachments, account requests) is already inside `schema.sql`.
+
+| File | Purpose | When |
+| ---- | ------- | ---- |
+| `schema.sql` | All tables + the 15 barangays | First, always |
+| `seed_accounts.sql` | Super admin + 30 barangay accounts | Second, always |
+| `seed_demo.sql` | Fictional sample data | Local testing only, once |
+
+`schema.sql` **drops and recreates every table**: never import it over a database that holds real data.
+`seed_accounts.sql` is safe to re-run (existing usernames are skipped, so changed passwords are never reset).
+New recurring activities require an inclusive ending date; the next occurrence is generated on a later
+system request after the previous cut-off, only if its deadline is within the ending date.
+Barangay users can no longer create accounts themselves; earlier requests stay in
+`account_creation_requests` for Super Admin review.
 
 ---
 
@@ -37,7 +47,7 @@ The Secretary account-creation control is removed; previous requests are retaine
 5. [Run it locally with XAMPP](#5-run-it-locally-with-xampp)
 6. [Starter accounts](#6-starter-accounts)
 7. [Testing guide](#7-testing-guide)
-8. [Deploy to InfinityFree](#8-deploy-to-infinityfree)
+8. [Deploy to EthioDeploy](#8-deploy-to-ethiodeploy)
 9. [Configuration reference](#9-configuration-reference)
 10. [Database overview](#10-database-overview)
 11. [API reference](#11-api-reference)
@@ -108,6 +118,7 @@ subaybay/
 │   ├── routes/                one file per feature: auth, activities, submissions, updates, ...
 │   └── storage/uploads/       Uploaded reports (closed to the web by .htaccess)
 ├── database/
+│   ├── .htaccess              Denies web access to this folder
 │   ├── schema.sql             Tables + the 15 barangays
 │   ├── seed_accounts.sql      Super admin + 30 barangay accounts
 │   └── seed_demo.sql          OPTIONAL sample data for testing (never on the live site)
@@ -146,7 +157,7 @@ You can browse every table in phpMyAdmin while you use the app (e.g. watch the `
 
 ## 6. Starter accounts
 
-All accounts start with the password **`ChangeMe@2026`**.
+All accounts start with the same password, **`ChangeMe@2026`**, so reset them before real use (see [§8.6](#86-first-sign-in-important)).
 
 | Username                     | Role             | Example                                       |
 | ---------------------------- | ---------------- | --------------------------------------------- |
@@ -157,7 +168,7 @@ All accounts start with the password **`ChangeMe@2026`**.
 `<barangay>` is the barangay name in lowercase without spaces or accents:
 `binanuaan caawigan cahabaan calintaan delcarmen gabon itomang poblacion sanfrancisco sanisidro sanjose sannicolas santacruz santaelena santonino`.
 
-Every account has `must_change_password = 1`. With `'env' => 'production'` the user is forced to choose a new password on first login (see [§8](#8-deploy-to-infinityfree)). With `'env' => 'local'` this prompt is skipped so testing is quicker.
+Every account has `must_change_password = 1`. With `'env' => 'production'` the user is forced to choose a new password on first login (see [§8](#8-deploy-to-ethiodeploy)). With `'env' => 'local'` this prompt is skipped so testing is quicker.
 
 ---
 
@@ -165,7 +176,7 @@ Every account has `must_change_password = 1`. With `'env' => 'production'` the u
 
 ### 7.1 What the demo data contains
 
-`seed_demo.sql` creates (dates are relative to the moment you import, so it never looks stale):
+`seed_demo.sql` creates (dates are relative to the moment you import, so it never looks stale; import it **once** on a fresh schema, since a second run duplicates the demo rows):
 
 | Activity                          | State                          | Notes |
 | --------------------------------- | ------------------------------ | ----- |
@@ -173,7 +184,7 @@ Every account has `must_change_password = 1`. With `'env' => 'production'` the u
 | Clean-up Drive Report (2 months ago) | **Ended**                   | Binanuaan, Poblacion, Caawigan confirmed on time |
 | Waste Collection Report (this month) | Open, due in 5 days         | Binanuaan *for captain review*, Poblacion *pending DILG*, Gabon *returned* |
 | Peace and Order Council Minutes   | **Past deadline, cut-off still open** | Reports now are accepted but will be marked **Late** |
-| Quarterly Financial Utilization   | Open, assigned to 10 barangays | Nothing submitted yet |
+| Annual Financial Utilization (yearly) | Open, due in 20 days, assigned to 10 barangays | Nothing submitted yet |
 
 Also: full councils for Binanuaan and Poblacion, a captain for every barangay for 2023–2026 and 2018–2023, and 5 announcements (public, all-barangays, targeted at Binanuaan + Poblacion, one draft). All names are fictional.
 
@@ -250,62 +261,65 @@ SUBAYBAY_URL=http://localhost/subaybay npm run pages
 SUBAYBAY_URL=http://localhost/subaybay npm run flows
 ```
 
-The tests create/delete records, change one password and trip the login throttle. **Re-import the three SQL files before each run**, and never run them against the live site. Do not upload `tests/` to InfinityFree.
+The tests create/delete records, change one password and trip the login throttle. **Re-import the three SQL files before each run**, and never run them against the live site. Do not deploy `tests/`.
 
 ---
 
-## 8. Deploy to InfinityFree
+## 8. Deploy to EthioDeploy
 
-> InfinityFree's panel wording changes from time to time; the steps below describe each action so you can find it even if a label differs slightly.
+Live deployment: <https://subaybay-a8ws.ethiodeploy.app/>
+
+> EthioDeploy's panel wording may differ from the descriptions below; each step says what to do so you can find the matching option.
 
 ### 8.1 Before you start
 * Do **not** import `seed_demo.sql` on the live site (it contains fictional people and test data).
 * Decide who will be the live Super Admin: you will change that password first.
 
-### 8.2 Create the hosting account and site
-1. Sign up at <https://www.infinityfree.com> and create a **hosting account** with a free subdomain (or connect your own domain).
-2. In the hosting account's **Control Panel**, enable the **free SSL certificate** for your domain (look under *Free SSL Certificates* in the client area). The app works over `http`, but passwords should travel over **https**.
-3. If the panel lets you choose a PHP version, pick **8.1 or newer** (the code needs 7.4+).
+### 8.2 Create the MySQL database
+1. In your EthioDeploy project, add a **MySQL** database (or point to an external MySQL server).
+2. Note the **host, port, database name, user and password** it gives you.
+3. Using phpMyAdmin, the host's database console, or the `mysql` command line, **import in this order** into that database:
+   1. `database/schema.sql`
+   2. `database/seed_accounts.sql`
 
-### 8.3 Create the MySQL database
-1. Control Panel → **MySQL Databases** → create a database (e.g. `subaybay`). InfinityFree prefixes the name, e.g. **`if0_12345678_subaybay`**.
-2. Note these four values shown on that page: **MySQL host name** (like `sql123.infinityfree.com`), **database name**, **MySQL user name** (like `if0_12345678`), and your **MySQL password** (the account/vPanel password).
-3. Click **phpMyAdmin** for that database, select it in the left sidebar, then **Import** these two files in order:
-   `database/schema.sql` then `database/seed_accounts.sql`.
-   (The files do **not** create a database, so they import cleanly into the one InfinityFree made for you.)
+   The files do **not** create a database, so they import cleanly into the one you were given.
 
-### 8.4 Configure the hosted database
+### 8.3 Configure the app
 
-Set the server-side `DATABASE_URL` environment variable to `mysql://USER:PASSWORD@HOST:3306/DATABASE`. URL-encode special characters in the username or password. Setting this variable enables production mode.
+Set the server-side `DATABASE_URL` environment variable to `mysql://USER:PASSWORD@HOST:3306/DATABASE`
+(URL-encode special characters in the user name or password). Setting this variable enables production mode.
+Alternatively set `SUBAYBAY_DB_HOST`, `SUBAYBAY_DB_PORT`, `SUBAYBAY_DB_USER` and `SUBAYBAY_DB_PASSWORD` (see [§9](#9-configuration-reference)).
 
-### 8.5 Upload the files
-1. Use **FileZilla** (FTP details are in the account page: host `ftpupload.net`, your `if0_…` username, your account password) or the **Online File Manager**.
-2. Upload the *contents* of the project into the **`htdocs`** folder, so that `htdocs/index.html` and `htdocs/api/index.php` exist.
-   **Upload:** `index.html`, `index.php`, `login.html`, `.htaccess`, `api/`, `assets/`, `super-admin/`, `captain/`, `secretary/`, `viewer/`.
-   **Do not upload:** `tests/`, `database/`, `README.md` (the SQL files are only needed for the import).
-   Make sure the hidden **`.htaccess`** files came across (turn on "show hidden files" in your FTP client): the ones in `api/storage/` protect uploaded reports.
-3. Delete the default `index2.html` / "Welcome" page that InfinityFree places in `htdocs`, if present.
-4. The **`assets/img`** folder is ~8 MB, so the first upload takes a while. Optionally compress the large PNG/JPG files first.
+### 8.4 Deploy the files
+1. Deploy the project root so that `index.html` and `api/index.php` are served from the site root.
+   **Deploy:** `index.html`, `index.php`, `login.html`, `.htaccess`, `api/`, `assets/`, `super-admin/`, `captain/`, `secretary/`, `viewer/`.
+   **Leave out:** `tests/`, `database/`, `README.md` (the SQL files are only needed for the import).
+2. Make sure the hidden **`.htaccess`** files are included, especially those in `api/storage/`, which protect uploaded reports.
+3. Make sure `api/storage/uploads/` is **writable** by the web server.
+4. **Check that uploads persist.** Some container-style hosts reset the file system on every redeploy or restart. If EthioDeploy does that for your plan, attach a persistent volume to `api/storage/uploads/`; otherwise uploaded reports disappear even though their database rows remain.
+
+### 8.5 Confirm HTTPS
+Open <https://subaybay-a8ws.ethiodeploy.app/> and check it loads over **https**. Passwords should never travel over plain http.
 
 ### 8.6 First sign-in (important)
-1. Visit your site and sign in as **`superadmin`** / **`ChangeMe@2026`**. Because `env` is `production`, you are immediately asked to choose a new password. Do it.
+1. Visit the site and sign in as **`superadmin`** / **`ChangeMe@2026`**. Because the app is in production mode, you are immediately asked to choose a new password. Do it.
 2. Open **Account → My Profile** and enter the real name and email.
-3. Open **Account → Barangay Accounts**. Until you do this, every barangay account still has the shared starting password `ChangeMe@2026` (it will force a change on first use, but a stranger who guesses it could claim an account first). For each barangay: **View → Reset Password**, copy the temporary password shown, and give it to the captain/secretary privately. **Deactivate** accounts you don't need yet.
+3. Open **Account → Barangay Accounts**. Until you do this, every barangay account still has the shared starting password `ChangeMe@2026` (it forces a change on first use, but a stranger who guesses it could claim an account first). For each barangay: **View → Reset Password**, copy the temporary password shown, and give it to the captain/secretary privately. **Deactivate** accounts you don't need yet.
 4. Create the real activities (**Activities → New Activity**) and let secretaries fill in the roster.
 
 ### 8.7 Post-deployment checklist
 - [ ] Site loads over **https** and login works
 - [ ] `superadmin` password changed; every barangay account reset or deactivated
-- [ ] `https://yoursite/database/schema.sql` and `https://yoursite/api/storage/uploads/` give **403/404** (or the files simply aren't there)
+- [ ] `https://subaybay-a8ws.ethiodeploy.app/database/schema.sql` and `https://subaybay-a8ws.ethiodeploy.app/api/storage/uploads/` give **403/404** (or the files simply aren't there)
 - [ ] Upload a test report as a secretary, approve it, confirm it, download it
-- [ ] Upload a ~4 MB file to confirm your host accepts it (see [§13](#13-troubleshooting))
+- [ ] Redeploy or restart once and confirm the uploaded test report can still be downloaded
+- [ ] Upload a ~4 MB file to confirm the host accepts it (see [§13](#13-troubleshooting))
 - [ ] Public page `viewer/viewer.html` loads and shows data
 
-### 8.8 Free-tier things to know
-* **Hit limits and bot check.** The free plan limits daily hits, and each page here makes a few API calls. A small municipality is fine, but a surge (e.g. everyone submitting on deadline day) can hit the limit. InfinityFree may also show a one-time "browser check" page; open the site normally in a browser first.
-* **No cron or e-mail.** The system does not send e-mail; password resets are handed out by the Super Admin.
-* **Backups are your job.** In phpMyAdmin use **Export → Quick → SQL** regularly, and download `api/storage/uploads/` via FTP (the uploaded reports are not in the database dump).
-* **Inactive accounts** on free hosting may be suspended if the site is not visited for a long time.
+### 8.8 Things to know
+* **No scheduled jobs or e-mail.** The system does not send e-mail; password resets are handed out by the Super Admin.
+* **Backups are your job.** Export the database regularly (phpMyAdmin **Export → SQL**, or `mysqldump`) and also copy `api/storage/uploads/`: uploaded reports are not in the database dump.
+* **Share clean links.** Use `https://subaybay-a8ws.ethiodeploy.app/viewer/viewer.html` without extra parameters such as `?fbclid=...`, which social media adds and the app does not need.
 
 ---
 
@@ -386,15 +400,15 @@ All calls go to `api/index.php?r=<route>` and return JSON. Writes use `POST` (br
 
 | Symptom | Likely cause and fix |
 | ------- | -------------------- |
-| *"Cannot connect to the database"* | Wrong values in `api/config.php`, or MySQL not started (XAMPP) / wrong host name (InfinityFree uses `sqlNNN.infinityfree.com`, **not** `localhost`). |
+| *"Cannot connect to the database"* | Wrong values in `api/config.php` or `DATABASE_URL`, or MySQL not started (XAMPP) / wrong host name (on EthioDeploy use the database host it gave you, **not** `localhost`). |
 | Login says *"Cannot reach the server"* | Apache not running, or you opened the HTML file by double-clicking (`file://…`). Use `http://localhost/subaybay/`. |
 | Login works but pages bounce back to login | Browser blocks cookies, or the site was opened on both `http` and `https`/different hostnames. Use one address consistently. |
 | Blank tables / "Something went wrong" toast | Open the browser DevTools → Network → click the red `index.php?r=…` call and read its response. In `env = local` the JSON includes a `detail` message. |
 | *"Request blocked (missing security header)"* | A browser extension or proxy stripped `X-Requested-With`, or you are calling the API by hand without it. |
 | Upload fails with *"larger than the server allows"* | Host PHP limit is below 5 MB. Lower `max_upload_bytes` and tell users the new limit. (XAMPP: raise `upload_max_filesize` and `post_max_size` in `php.ini`.) |
-| Upload fails *"server could not save the file"* | `api/storage/uploads/` is not writable. XAMPP/Linux: make it writable by the web user. InfinityFree: set the folder permission to 755/775 in the file manager. |
-| **HTTP 500** on every page right after uploading to InfinityFree | The root `.htaccess` was rejected. Delete the line `Options -Indexes` (the rest is optional hardening), or delete `.htaccess` and re-add pieces one at a time. |
-| JSON replaced by an HTML "browser check" / "requires JavaScript" page on InfinityFree | The host's bot-protection page. Open the site normally in the same browser (it sets a cookie) and reload; avoid calling the API from scripts. |
+| Upload fails *"server could not save the file"* | `api/storage/uploads/` is not writable. XAMPP/Linux: make it writable by the web user. Hosted: make the folder writable for the web server user. |
+| **HTTP 500** on every page right after deploying | The root `.htaccess` was rejected by the server. Delete the line `Options -Indexes` (the rest is optional hardening), or remove `.htaccess` and re-add pieces one at a time. |
+| Uploaded reports vanish after a redeploy | The host resets the file system. Attach a persistent volume to `api/storage/uploads/` (see [§8.4](#84-deploy-the-files)). |
 | Dates look 8 hours off | The PHP/MySQL timezone setting; keep `'timezone' => 'Asia/Manila'`. The app sets the MySQL session timezone itself. |
 | Locked out after wrong passwords | Wait 15 minutes, or in phpMyAdmin run `DELETE FROM login_attempts;`. |
 | Forgot the Super Admin password | In phpMyAdmin, `users` table → edit `superadmin` → paste a new bcrypt hash into `password_hash` (generate one with `php -r "echo password_hash('NewPass123', PASSWORD_DEFAULT);"`), set `must_change_password` to 1. |
