@@ -348,7 +348,7 @@
 
   fab.addEventListener('click', () => isOpen ? closePanel() : openPanel());
   panel.querySelector('#ar-close').addEventListener('click', closePanel);
-  document.addEventListener('click', e => { if (isOpen && !panel.contains(e.target) && e.target !== fab) closePanel(); });
+  document.addEventListener('click', e => { if (isOpen && !panel.contains(e.target) && !fab.contains(e.target)) closePanel(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen) closePanel(); });
 
   updateLimitUI();
