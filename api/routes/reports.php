@@ -76,6 +76,37 @@ function route_reports($method, array $p)
     if ($type !== 'summary') {
         fail(400, 'Unknown report type.');
     }
+    // One official sheet per activity occurrence, with the exact saved title.
+    $barangays = q_all('SELECT id, name FROM barangays ORDER BY name');
+    $sheets = [];
+    foreach ($assignments as $r) {
+        $id = (int)$r['activity_id'];
+        if (!isset($sheets[$id])) {
+            $sheets[$id] = [
+                'id' => $id, 'title' => $r['title'], 'period' => $r['period_label'],
+                'frequency' => $r['frequency'], 'deadline' => $r['deadline_at'], 'rows' => []
+            ];
+        }
+        $score = score_row($r, $now);
+        $sheets[$id]['rows'][(int)$r['barangay_id']] = [
+            'barangay' => $r['barangay'], 'submittedAt' => $r['submitted_at'],
+            'status' => $score['result'] === 'pending' ? (STATUS_LABELS[$r['sub_status']] ?? RESULT_LABELS['pending']) : RESULT_LABELS[$score['result']],
+            'score' => $score['possible'] > 0 ? $score['points'] : null,
+            'remarks' => $r['dilg_remarks'] ?: ($r['captain_remarks'] ?: '')
+        ];
+    }
+    foreach ($sheets as &$sheet) {
+        $ordered = [];
+        foreach ($barangays as $b) {
+            if ($onlyBarangay && (int)$b['id'] !== $onlyBarangay) continue;
+            $ordered[] = $sheet['rows'][(int)$b['id']] ?? [
+                'barangay' => $b['name'], 'submittedAt' => null, 'status' => 'Not assigned',
+                'score' => null, 'remarks' => ''
+            ];
+        }
+        $sheet['rows'] = $ordered;
+    }
+    unset($sheet);
     $groups = [];
     foreach ($assignments as $r) {
         $key = $r['barangay_id'] . '|' . $r['title'];
@@ -90,7 +121,7 @@ function route_reports($method, array $p)
     }
     $rows = array_values($groups);
     usort($rows, function ($a, $b) { return strcmp($a['barangay'], $b['barangay']) ?: strcmp($a['activity'], $b['activity']); });
-    json_out(['title' => 'Submission Summary', 'columns' => [
+    json_out(['title' => 'Submission Summary', 'sheets' => array_values($sheets), 'columns' => [
         ['key' => 'barangay', 'label' => 'Barangay'],
         ['key' => 'activity', 'label' => 'Activity'],
         ['key' => 'onTime', 'label' => 'On-Time', 'align' => 'center', 'class' => 'stat-ontime'],

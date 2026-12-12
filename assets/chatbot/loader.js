@@ -2,7 +2,7 @@
   var base = document.currentScript.src.replace(/loader\.js.*$/, '');
   function load(file, next) {
     var script = document.createElement('script');
-    script.src = base + file + '?v=chat-ui-4';
+    script.src = base + file + '?v=chat-ui-3';
     script.onload = next;
     document.body.appendChild(script);
   }

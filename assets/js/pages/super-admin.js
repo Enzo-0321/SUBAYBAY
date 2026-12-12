@@ -503,6 +503,36 @@
     const label = (id) => { const s = $(id); return s.selectedOptions[0]?.textContent || ""; };
 
     let currentColumns = [];
+    const sheets = $("official-report-sheets");
+    function officialSheet(sheet, from, to) {
+      const heading = { MONTHLY: "Monthly", WEEKLY: "Weekly", YEARLY: "Yearly", NORMAL: "Activity" }[sheet.frequency] || "Activity";
+      return `<article class="official-report-sheet">
+        <header class="official-report-letterhead">
+          <img src="../assets/img/dilg-logo.png" alt="DILG seal">
+          <div>Republic of the Philippines<br><strong>DEPARTMENT OF THE INTERIOR AND LOCAL GOVERNMENT</strong><br>Municipal Operations Office<br>Talisay, Camarines Norte</div>
+          <img src="../assets/img/bgpilipinas.jpg" alt="Bagong Pilipinas">
+        </header>
+        <h2>${heading === "Activity" ? "" : heading + " "}Activity Report Submission Summary</h2>
+        <h3>${esc(sheet.title)}</h3>
+        <p><strong>Reporting Period:</strong> ${esc(from)} - ${esc(to)}</p>
+        <p class="official-report-intro">This report summarizes the submission and compliance status of ${sheet.rows.length === 15 ? "the 15 barangays" : "the selected barangay(s)"} for the selected activity during ${esc(sheet.period)} (deadline: ${esc(sheet.deadline.slice(0,10))}).</p>
+        <table><thead><tr>${["No.", "Barangay", "Submission Date", "Status", "Score", "Remarks"].map(label => `<th scope="col">${label}</th>`).join("")}</tr></thead>
+        <tbody>${sheet.rows.map((r,i) => `<tr><td><strong>${i+1}</strong></td><td>${esc(r.barangay)}</td><td>${esc(r.submittedAt ? r.submittedAt.slice(0,10) : "-")}</td><td>${esc(r.status)}</td><td>${r.score === null ? "-" : Number(r.score).toFixed(1)}</td><td>${esc(r.remarks || "-")}</td></tr>`).join("")}</tbody></table>
+        <footer class="official-scoring-guide"><strong>SCORING GUIDE</strong><br><b>1.0</b> - Correct/Confirmed Submission: Submitted correctly and on time.<br><b>0.5</b> - Late Submission: Confirmed report submitted after the deadline.<br><b>0</b> - No Submission after cut-off or denied report.<br><b>-</b> Pending, not yet scored, or not assigned.</footer>
+        <button type="button" class="btn-outline-sm print-single-sheet">Print / Save this report as PDF</button>
+      </article>`;
+    }
+    sheets.addEventListener("click", event => {
+      const button = event.target.closest(".print-single-sheet");
+      if (!button) return;
+      const sheet = button.closest(".official-report-sheet");
+      sheet.classList.add("print-selected");
+      sheets.classList.add("print-one");
+      try { window.print(); } finally {
+        sheets.classList.remove("print-one");
+        sheet.classList.remove("print-selected");
+      }
+    });
     const renderRows = (rows) => {
       const cols = currentColumns.length ? currentColumns : [
         { key: "barangay", label: "Barangay" },
@@ -537,6 +567,10 @@
         .forEach(([id, key]) => { if ($(id).value !== "all") q.set(key, $(id).value); });
       const report = await api(`reports?${q}`);
 
+      const official = Array.isArray(report.sheets);
+      sheets.hidden = !official;
+      sheets.innerHTML = official ? (report.sheets.map(sheet => officialSheet(sheet, from, to)).join("") || "<p>No activities match this report period.</p>") : "";
+      for (const el of document.querySelectorAll("#report-preview-card .sa-table-scroll, #report-preview-card .sa-table-hint, #report-preview-card .pagination-bar")) el.hidden = official;
       currentColumns = report.columns;
       $("rep-output-title").textContent = report.title;
       $("rep-output-meta").textContent = [label("rep-freq-select"), `${from} to ${to}`, label("rep-brgy-select")].join(" · ")
