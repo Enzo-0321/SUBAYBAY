@@ -393,3 +393,14 @@ summary { cursor: pointer; color: var(--accent-text); font-weight: 700; font-siz
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+#office-contact, .official-name { overflow-wrap: anywhere; }
+.rankings-card { overflow-x: auto; }
+#rankings-table :is(th,td):nth-child(n+3) { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) {
+  .rankings-card { padding: 8px; }
+  #rankings-table { font-size: 12px; }
+  #rankings-table th:first-child { width: auto; }
+  #rankings-table th, #rankings-table td { padding: 9px 4px; }
+  #rankings-table td:nth-child(2) { overflow-wrap: anywhere; }
+}

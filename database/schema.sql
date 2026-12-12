@@ -124,6 +124,8 @@ CREATE TABLE activities (
   id                       INT UNSIGNED NOT NULL AUTO_INCREMENT,
   title                    VARCHAR(150) NOT NULL,
   description              TEXT         NOT NULL,
+  attachment_name          VARCHAR(255) NULL,
+  attachment_path          CHAR(32) NULL,
   frequency                ENUM('MONTHLY','WEEKLY','YEARLY','NORMAL') NOT NULL,
   period_label             VARCHAR(60)  NOT NULL,               -- e.g. "November 2026", "Week of Nov 2, 2026", "2026"
   deadline_at              DATETIME     NOT NULL,

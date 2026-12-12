@@ -49,6 +49,13 @@ function ensure_recurrence_schema()
             db()->exec('ALTER TABLE activities ADD COLUMN recurrence_end_date DATE NULL AFTER recurrence_anchor_day');
         }
 
+        if (!isset($cols['attachment_name'])) {
+            db()->exec('ALTER TABLE activities ADD COLUMN attachment_name VARCHAR(255) NULL');
+        }
+        if (!isset($cols['attachment_path'])) {
+            db()->exec('ALTER TABLE activities ADD COLUMN attachment_path CHAR(32) NULL');
+        }
+
         $indexes = array_column(q_all('SHOW INDEX FROM activities'), 'Key_name');
         if (!in_array('uq_activity_recurrence', $indexes, true)) {
             db()->exec('ALTER TABLE activities ADD UNIQUE KEY uq_activity_recurrence (recurrence_parent_id, deadline_at)');
@@ -182,12 +189,14 @@ function process_recurring_activities()
                 if (!$exists) {
                     q(
                         'INSERT INTO activities
-                            (title, description, frequency, period_label, deadline_at, cutoff_at, status,
+                            (title, description, attachment_name, attachment_path, frequency, period_label, deadline_at, cutoff_at, status,
                              recurrence_parent_id, recurrence_anchor_day, recurrence_end_date, recurrence_next_created, is_cancelled, created_by)
-                         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, ?)',
+                         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, ?)',
                         [
                             $src['title'],
                             $src['description'],
+                            $src['attachment_name'],
+                            $src['attachment_path'],
                             $src['frequency'],
                             $next['period'],
                             $next['deadline'],

@@ -26,6 +26,11 @@ function route_public($method, array $p)
         return;
     }
     switch ($p[0]) {
+        case 'office':
+            // Only the municipal office's public contact fields.
+            $office = q_one("SELECT full_name AS name, email FROM users WHERE role = 'super-admin' AND status = 'active' ORDER BY id LIMIT 1");
+            json_out($office ?: null);
+            break;
         case 'roster':    public_roster();      break;
         case 'officials': public_officials($p); break;
         case 'updates':   public_updates($p);   break;
@@ -83,15 +88,19 @@ function public_updates(array $p)
 
 function public_rankings()
 {
-    $month = isset($_GET['month']) ? (string)$_GET['month'] : date('Y-m');
-    if (!preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $month)) {
+    $month = isset($_GET['month']) ? (string)$_GET['month'] : '';
+    if ($month !== '' && !preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $month)) {
         fail(400, 'Month must look like 2026-11.');
     }
     $out = [];
-    foreach (rank_barangays(['deadlineMonth' => $month]) as $r) {
-        if ($r['rank'] !== null) {
-            $out[] = ['rank' => $r['rank'], 'barangay' => $r['name']];
-        }
+    // An empty filter matches the default Super Admin rankings exactly.
+    $filters = $month === '' ? [] : ['deadlineMonth' => $month];
+    foreach (rank_barangays($filters) as $r) {
+        $out[] = [
+            'rank' => $r['rank'], 'barangay' => $r['name'],
+            'points' => $r['points'], 'possible' => $r['possible'],
+            'compliance' => $r['compliance'],
+        ];
     }
     json_out(['month' => $month, 'rankings' => $out]);
 }

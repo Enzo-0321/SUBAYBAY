@@ -42,7 +42,7 @@ function assignment_rows(array $f = [])
     if (!empty($f['dateTo']))        { $where[] = 'DATE(a.deadline_at) <= ?'; $args[] = $f['dateTo']; }
     if (!empty($f['deadlineMonth'])) { $where[] = "DATE_FORMAT(a.deadline_at, '%Y-%m') = ?"; $args[] = $f['deadlineMonth']; }
 
-    $sql = "SELECT a.id AS activity_id, a.title, a.description, a.frequency, a.period_label,
+    $sql = "SELECT a.id AS activity_id, a.title, a.description, a.attachment_name, a.frequency, a.period_label,
                    a.deadline_at, a.cutoff_at, a.status AS activity_status,
                    b.id AS barangay_id, b.name AS barangay,
                    s.id AS submission_id, s.status AS sub_status, s.file_name, s.file_size, s.notes,

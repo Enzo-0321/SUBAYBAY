@@ -9,6 +9,7 @@ function activity_json(array $r, array $barangayIds)
         'id'                 => (int)$r['id'],
         'title'              => $r['title'],
         'description'        => $r['description'],
+        'attachmentName'     => $r['attachment_name'] ?? null,
         'frequency'          => $r['frequency'],
         'period'             => $r['period_label'],
         'deadline'           => $r['deadline_at'],
@@ -25,9 +26,54 @@ function activity_json(array $r, array $barangayIds)
     ];
 }
 
+// Generated occurrences can share a template until individually replaced or removed.
+function release_activity_attachment($path)
+{
+    if ($path && !q_val('SELECT 1 FROM activities WHERE attachment_path = ? LIMIT 1', [$path])) {
+        delete_stored_file($path);
+    }
+}
+
+// Finish the activity and its attachment in the same transaction.
+function commit_activity($pdo, $id, $previous = null)
+{
+    $remove = field_bool(read_body(), 'removeAttachment');
+    $file = null;
+    try {
+        $file = store_upload('attachment', false);
+        if ($file || $remove) {
+            q('UPDATE activities SET attachment_name = ?, attachment_path = ? WHERE id = ?',
+              [$file['name'] ?? null, $file['path'] ?? null, $id]);
+        }
+        $pdo->commit();
+    } catch (Throwable $e) {
+        if ($pdo->inTransaction()) $pdo->rollBack();
+        if ($file) delete_stored_file($file['path']);
+        throw $e;
+    }
+    if ($file || $remove) release_activity_attachment($previous);
+}
+
 function route_activities($method, array $p)
 {
+    if ($method === 'GET' && count($p) === 2 && $p[1] === 'attachment') {
+        $user = require_login(['super-admin', 'captain', 'secretary']);
+        $args = [route_id($p[0])];
+        $sql = 'SELECT attachment_name, attachment_path FROM activities WHERE id = ? AND attachment_path IS NOT NULL';
+        if ($user['role'] !== 'super-admin') {
+            $sql .= ' AND EXISTS (SELECT 1 FROM activity_barangays ab WHERE ab.activity_id = activities.id AND ab.barangay_id = ?)';
+            $args[] = (int)$user['barangay_id'];
+        }
+        $file = q_one($sql, $args);
+        if (!$file) fail(404, 'Activity attachment not found.');
+        send_stored_file($file['attachment_path'], $file['attachment_name'], !empty($_GET['inline']));
+    }
     $user = require_login(['super-admin']);
+
+    if ($method === 'POST' && $p === ['preview']) {
+        require_once __DIR__ . '/../lib/activity_preview.php';
+        preview_activity_document();
+    }
 
     if ($method === 'GET' && count($p) === 0) {
         process_recurring_activities();
@@ -62,7 +108,7 @@ function route_activities($method, array $p)
         foreach ($data['barangayIds'] as $bid) {
             q('INSERT INTO activity_barangays (activity_id, barangay_id) VALUES (?, ?)', [$id, $bid]);
         }
-        $pdo->commit();
+        commit_activity($pdo, $id);
         json_out(['id' => $id, 'message' => 'Activity created.'], 201);
     }
 
@@ -86,6 +132,11 @@ function route_activities($method, array $p)
             $pdo = db();
             $pdo->beginTransaction();
 
+            $locked = q_one('SELECT attachment_path FROM activities WHERE id = ? FOR UPDATE', [$id]);
+            if (!$locked) {
+                $pdo->rollBack();
+                fail(404, 'Activity not found.');
+            }
             $rootId = (int)(($existing['recurrence_parent_id'] ?? null) ?: $id);
             if ($data['recurrenceEndDate']) {
                 // Never silently delete or cancel already-created report records.
@@ -132,13 +183,18 @@ function route_activities($method, array $p)
                 $last = q_one('SELECT id FROM activities WHERE id = ? OR recurrence_parent_id = ? ORDER BY deadline_at DESC, id DESC LIMIT 1', [$rootId, $rootId]);
                 if ($last) q("UPDATE activities SET recurrence_next_created = 0 WHERE id = ? AND status = 'open' AND is_cancelled = 0", [$last['id']]);
             }
-            $pdo->commit();
+            commit_activity($pdo, $id, $locked['attachment_path']);
             json_out(['message' => 'Activity saved.']);
         }
 
         if ($method === 'DELETE') {
+            $pdo = db();
+            $pdo->beginTransaction();
+            $path = q_val('SELECT attachment_path FROM activities WHERE id = ? FOR UPDATE', [$id]);
             $files = q_all('SELECT file_path FROM submissions WHERE activity_id = ?', [$id]);
             q('DELETE FROM activities WHERE id = ?', [$id]);
+            $pdo->commit();
+            release_activity_attachment($path);
             foreach ($files as $f) {
                 delete_stored_file($f['file_path']);
             }
@@ -150,6 +206,10 @@ function route_activities($method, array $p)
 function validate_activity(array $b)
 {
     $title    = field_required($b, 'title', 150, 'Activity title');
+    // Multipart forms use CRLF; count line breaks the same way as the textarea.
+    if (is_string($b['description'] ?? null)) {
+        $b['description'] = str_replace(["\r\n", "\r"], "\n", $b['description']);
+    }
     $desc     = field_required($b, 'description', 5000, 'Description');
     $freq     = strtoupper(field_str($b, 'frequency', 20));
     $period   = field_required($b, 'period', 60, 'Reporting period');

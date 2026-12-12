@@ -129,6 +129,15 @@
   const officialPhotoHref = (officialId, isPublic, version) =>
     `${API}?r=${isPublic ? "public/" : ""}officials/${officialId}/photo${version ? `&v=${encodeURIComponent(version)}` : ""}`;
 
+  function showActivityInstructions(r) {
+    $("activity-instructions").textContent = r.description || "";
+    const file = $("activity-template-link");
+    file.hidden = !r.attachmentName;
+    file.textContent = r.attachmentName ? "Activity attachment: " + r.attachmentName : "";
+    if (r.attachmentName) file.href = API + "?r=activities/" + r.activityId + "/attachment&inline=1";
+    else file.removeAttribute("href");
+  }
+
   function staffOfficialAvatar(o) {
     if (!o.hasPhoto) return `<span class="staff-official-avatar">${esc(o.name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase())}</span>`;
     return `<button type="button" class="staff-official-avatar staff-photo-button" data-photo-id="${o.id}" aria-label="View portrait of ${esc(o.name)}"><img width="38" height="38" src="${officialPhotoHref(o.id, false, o.photoVersion)}" alt="" /></button>`;
@@ -553,7 +562,7 @@
     FREQUENCIES, freqLabel,
     date, dateTime, inputDT, toLocalInput, points, percent, parse,
     toast, alertModal, confirmModal, modal, closeButtons, fillSelect, unique, tableRenderer, delegate, pager,
-    pill, statusPill, timingPill, fileLink, fileHref, updateFileHref, officialPhotoHref, staffOfficialAvatar, bindStaffPortrait, initStaffCompliance,
+    pill, statusPill, timingPill, fileLink, fileHref, updateFileHref, showActivityInstructions, officialPhotoHref, staffOfficialAvatar, bindStaffPortrait, initStaffCompliance,
     page(key, fn) { SB.pages[key] = fn; },
     onChange(ids, fn) {
       ids.forEach((id) => {

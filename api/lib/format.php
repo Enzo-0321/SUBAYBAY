@@ -66,6 +66,7 @@ function requirement_json(array $row, $now = null)
         'activityId'     => (int)$row['activity_id'],
         'title'          => $row['title'],
         'description'    => $row['description'],
+        'attachmentName' => $row['attachment_name'] ?? null,
         'frequency'      => $row['frequency'],
         'period'         => $row['period_label'],
         'deadline'       => $row['deadline_at'],

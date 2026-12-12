@@ -118,6 +118,7 @@
       const r = reqs.find((x) => x.activityId === Number(btn.dataset.id));
       if (btn.dataset.act === "submit") return openSubmit(r);
       setText("sec-det-title", r.title);
+      SB.showActivityInstructions(r);
       setText("sec-det-type", freqLabel(r.frequency));
       setText("sec-det-period", r.period);
       setText("sec-det-deadline", dateTime(r.deadline));
@@ -417,15 +418,5 @@
     });
     closeButtons("sec-update-modal", "btn-close-upd-modal", "btn-close-upd-footer");
     apply();
-  });
-
-  /* ================================ ACCOUNT ============================== */
-  SB.page("secretary:account", async (me) => {
-    setText("sec-acc-display-name", me.name);
-    setText("sec-acc-barangay", me.barangay);
-    setText("sec-acc-role", "Barangay Secretary");
-    setText("sec-acc-username", me.username);
-    setText("sec-acc-status", me.status === "active" ? "Active" : "Inactive");
-
   });
 })();

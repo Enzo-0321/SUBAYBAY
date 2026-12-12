@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f1b2d">
   <title>SUBAYBAY | Public Viewer</title>
-  <link rel="stylesheet" href="../assets/css/viewer.css?v=subaybay-login-logo">
+  <link rel="stylesheet" href="../assets/css/viewer.css?v=live-1">
   <link rel="stylesheet" href="../assets/css/viewer-login.css?v=login-header-seal">
   <script src="../assets/js/auth.js?v=recurrence-nav-3" defer></script>
-  <script src="../assets/js/viewer.js" defer></script>
+  <script src="../assets/js/viewer.js?v=live-1" defer></script>
   <script src="../assets/js/login.js?v=recurrence-nav-3" defer></script>
 </head>
 <body id="top">
@@ -109,7 +109,7 @@
         <div id="announcement-grid" class="announcement-grid"></div>
         <template id="announcement-template">
           <article>
-            <div class="announcement-meta"><span class="badge" hidden>Sample announcement</span><time></time></div>
+            <div class="announcement-meta"><time></time></div>
             <h3></h3>
             <p class="announcement-summary"></p>
             <details><summary>Read announcement</summary><p class="announcement-body"></p></details>
@@ -120,17 +120,17 @@
     <section class="wrap section" id="rankings" aria-labelledby="rankings-title">
       <div class="heading rankings-heading">
         <h2 id="rankings-title">Barangay Rankings</h2>
-        <label class="month-filter" for="rankings-month">Filter by month
-          <span class="filter-select"><select id="rankings-month"></select></span>
+        <label class="month-filter" for="rankings-month">Reporting period
+          <span class="filter-select"><select id="rankings-month"><option value="">All periods</option></select></span>
         </label>
       </div>
       <div class="rankings-card">
         <table id="rankings-table" aria-labelledby="rankings-title rankings-period">
-          <caption id="rankings-period" aria-live="polite">Monthly rankings</caption>
-          <thead><tr><th scope="col">Rank</th><th scope="col">Barangay</th></tr></thead>
+          <caption id="rankings-period" aria-live="polite">All periods</caption>
+          <thead><tr><th scope="col">Rank</th><th scope="col">Barangay</th><th scope="col">Points</th><th scope="col">Compliance</th></tr></thead>
           <tbody id="rankings-rows"></tbody>
         </table>
-        <p id="rankings-status" role="status">No published rankings for this month.</p>
+        <p id="rankings-status" role="status">Loading rankings…</p>
       </div>
     </section>
   </main>
@@ -240,12 +240,12 @@
           <h2>Visit the office</h2>
           <address>First floor, Municipal Office of Talisay<br>Talisay, Camarines Norte</address>
         </div>
-        <div>
+        <div id="office-contact">
           <h2>Get in touch</h2>
           <ul class="footer-links">
-            <li><a href="tel:+639308682213">0930 868 2213</a></li>
-            <li><a href="https://www.facebook.com/DILGTalisayCN.2026/about">DILG Talisay on Facebook ↗</a></li>
-            <li>dilg-talisay@example.org <small class="footer-placeholder">Email placeholder</small></li>
+            <li id="office-name" hidden></li>
+            <li id="office-email" hidden></li>
+            <li><a href="https://www.facebook.com/DILGTalisayCN.2026/about">DILG Talisay on Facebook</a></li>
           </ul>
         </div>
       </div>
@@ -260,7 +260,6 @@
     </div>
   </footer>
   <script src="../assets/chatbot/loader.js?v=chat-ui-3" defer></script>
-  <script src="../assets/chatbot/loader.js" defer></script>
 </body>
 </html>
 

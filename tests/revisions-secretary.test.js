@@ -1,8 +1,23 @@
-// The latest revision removed account creation from both barangay roles.
-const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-for(const role of ['captain','secretary']){
- const nodes=new Map(),pages={},calls=[];const $=id=>{if(!nodes.has(id))nodes.set(id,{tagName:'SPAN',value:'',textContent:''});return nodes.get(id)};
- const SB={api:async(...args)=>{calls.push(args);throw Error('Account page must not call account creation endpoint')},$,page:(k,f)=>{pages[k]=f}};
- vm.runInNewContext(fs.readFileSync(`assets/js/pages/${role}.js`,'utf8'),{window:{SB},document:{},setTimeout,clearTimeout});
- (async()=>{await pages[`${role}:account`]({name:'Barangay Staff',barangay:'Poblacion',username:'test_user',role,status:'active'});const prefix=role==='captain'?'cap':'sec';assert.equal($(`${prefix}-acc-display-name`).textContent,'Barangay Staff');assert.equal($(`${prefix}-acc-username`).textContent,'test_user');assert.equal(calls.length,0);assert.doesNotMatch(fs.readFileSync(`${role}/account.html`,'utf8'),/Create Account/i);console.log(`PASS ${role} account data retained and no creation control`)})().catch(e=>{console.error(e);process.exitCode=1});
+// Both barangay roles share the same read-only account page.
+const fs = require("node:fs");
+const vm = require("node:vm");
+const assert = require("node:assert/strict");
+for (const role of ["captain", "secretary"]) {
+  const pages = {}, button = {};
+  const root = { classList: { toggle() {} }, querySelector: () => button };
+  const document = { getElementById: () => root, querySelector: () => null };
+  const SB = { page: (key, fn) => { pages[key] = fn; }, esc: String, toast() {} };
+  let copied;
+  const navigator = { clipboard: { writeText(value) { copied = value; } } };
+  vm.runInNewContext(fs.readFileSync("assets/js/pages/staff-account.js", "utf8"), { window: { SB }, document, navigator });
+  const html = fs.readFileSync(role + "/account.html", "utf8");
+  assert.match(html, /pages\/staff-account\.js/);
+  pages[role + ":account"]({ name: "Barangay Staff", barangay: "Poblacion", username: role + "_test", role, status: "active" });
+  assert.match(root.innerHTML, /Barangay Staff/);
+  assert.match(root.innerHTML, /Poblacion/);
+  assert.match(root.innerHTML, role === "captain" ? /Approve barangay reports/ : /Manage Barangay Roster/);
+  assert.doesNotMatch(root.innerHTML + html, /Create Account/i);
+  button.onclick();
+  assert.equal(copied, role + "_test");
+  console.log("PASS", role, "account details, permissions and username copy");
 }

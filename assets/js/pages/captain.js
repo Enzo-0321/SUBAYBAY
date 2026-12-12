@@ -90,7 +90,7 @@
       $("cap-req-modal-status").innerHTML = statusPill(r.group, r.statusLabel);
       $("cap-req-modal-deadline").textContent = dateTime(r.deadline);
       $("cap-req-modal-cutoff").textContent = dateTime(r.cutoff);
-      $("cap-req-modal-desc").textContent = r.description;
+      SB.showActivityInstructions(r);
       const prep = {
         pending: "The Barangay Secretary has not submitted this report yet.",
         overdue: "The cut-off passed without a submission.",
@@ -296,14 +296,4 @@
     closeButtons("cap-update-modal", "cap-update-modal-close", "cap-update-modal-cancel");
     apply();
   });
-
-  /* ================================ ACCOUNT ============================== */
-  SB.page("captain:account", async (me) => {
-    $("cap-acc-display-name").textContent = me.name;
-    $("cap-acc-barangay").textContent = me.barangay;
-    $("cap-acc-role").textContent = "Barangay Captain";
-    $("cap-acc-username").textContent = me.username;
-    $("cap-acc-status").textContent = me.status === "active" ? "Active" : "Inactive";
-  });
-
 })();

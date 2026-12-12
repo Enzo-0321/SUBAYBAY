@@ -38,6 +38,18 @@
         background: #f8fafc;
       }
 
+      #activity-modal #field-activity-desc { min-height: 112px; resize: vertical; line-height: 1.5; }
+      #activity-modal .activity-template { min-width: 0; padding: 14px; background: #f8fafc; border: 1px solid #dbe3ec; border-radius: 10px; }
+      #activity-modal .activity-template small { display: block; color: #475569; margin-top: 6px; }
+      #field-activity-file { display: block; width: 100%; min-width: 0; font-size: 13px; }
+      #field-activity-file::file-selector-button { background: white; border: 1px solid #cbd5e1; padding: 8px 12px; border-radius: 6px; margin-right: 10px; cursor: pointer; }
+      #activity-file-row:not([hidden]) { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; font-size: 13px; }
+      #activity-text-preview[hidden] { display: none; }
+      #activity-file-name { flex: 1 1 170px; overflow-wrap: anywhere; font-weight: 600; }
+      #activity-file-preview, #activity-file-remove { padding: 8px; font-weight: 600; font-size: 13px; cursor: pointer; }
+      #activity-file-preview { color: #1d4ed8; }
+      #activity-file-remove { border: 0; background: transparent; color: #b91c1c; }
+
       .dt-picker-wrap {
         display: flex;
         align-items: center;
@@ -333,7 +345,7 @@
           </button>
         </div>
 
-        <form id="activity-form">
+        <form id="activity-form" enctype="multipart/form-data">
           <input type="hidden" id="field-activity-id" name="activity_id" />
 
           <div class="form-group">
@@ -349,17 +361,27 @@
           </div>
 
           <div class="form-group">
-            <label for="field-activity-desc"
-              >Description &amp; Required Proof</label
-            >
-            <textarea
-              id="field-activity-desc"
-              name="description"
-              class="form-control"
-              rows="2"
-              placeholder="Monthly community sanitation and cleanup drive report"
-              required
-            ></textarea>
+            <label for="field-activity-desc">Activity Description</label>
+            <textarea id="field-activity-desc" name="description" class="form-control"
+              rows="4" maxlength="5000" required
+              placeholder="Describe the activity, instructions, guidelines and required proof."></textarea>
+          </div>
+
+          <div class="form-group activity-template">
+            <label for="field-activity-file">Attachment · Activity template or supporting document (optional)</label>
+            <input type="file" id="field-activity-file" name="attachment"
+              accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" aria-describedby="activity-file-help" />
+            <small id="activity-file-help">PDF, Word, Excel, JPG or PNG · Up to 5 MB</small>
+            <div id="activity-file-row" hidden aria-live="polite">
+              <span id="activity-file-name"></span>
+              <button type="button" class="btn-outline-sm" id="activity-text-preview" aria-expanded="false" aria-controls="activity-preview-content" hidden>Preview text</button>
+              <a id="activity-file-preview" target="_blank" rel="noopener">Preview</a>
+              <button type="button" id="activity-file-remove">Remove</button>
+            </div>
+            <div id="activity-preview-content" hidden>
+              <small>Text excerpt only. Excel previews show the first worksheet.</small>
+              <pre aria-live="polite" style="max-height:180px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.5;margin-top:8px"></pre>
+            </div>
           </div>
 
           <div class="form-grid-2">
@@ -472,8 +494,7 @@
 
   <script src="../assets/js/layout.js?v=recurrence-nav-3"></script>
   <script src="../assets/js/core.js?v=recurrence-nav-3"></script>
-  <script src="../assets/js/pages/super-admin.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/pages/super-admin.js?v=activity-file-1"></script>
   <script src="../assets/chatbot/loader.js?v=chat-ui-3" defer></script>
-  <script src="../assets/chatbot/loader.js" defer></script>
 </body>
 </html>

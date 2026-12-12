@@ -70,6 +70,81 @@
     let editingStatus = "open";
     const form = $("activity-form");
 
+    const attachment = $("field-activity-file");
+    const previewLink = $("activity-file-preview");
+    const textPreview = $("activity-text-preview");
+    const previewPanel = $("activity-preview-content");
+    const excerpt = previewPanel.querySelector("pre");
+    let previewRequest = 0;
+    textPreview.addEventListener("click", async () => {
+      const file = attachment.files[0];
+      if (!file) return;
+      const ticket = ++previewRequest;
+      previewPanel.hidden = !previewPanel.hidden;
+      textPreview.setAttribute("aria-expanded", String(!previewPanel.hidden));
+      if (previewPanel.hidden) return;
+      excerpt.textContent = "Reading document…";
+      const data = new FormData();
+      data.append("attachment", file);
+      try {
+        const result = await api("activities/preview", "POST", data);
+        if (ticket === previewRequest) excerpt.textContent = result.text;
+      } catch {
+        if (ticket === previewRequest) excerpt.textContent = "Preview unavailable. Download the file to check it.";
+      }
+    });
+    let savedFile = null;
+    let removed = false;
+    let previewUrl = null;
+    function clearPreview() {
+      ++previewRequest;
+      textPreview.hidden = previewPanel.hidden = true;
+      textPreview.setAttribute("aria-expanded", "false");
+      excerpt.textContent = "";
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = null;
+      previewLink.removeAttribute("href");
+    }
+    function displayAttachment() {
+      clearPreview();
+      const file = attachment.files[0];
+      const name = file ? file.name : (!removed && savedFile?.attachmentName);
+      $("activity-file-row").hidden = !name;
+      $("activity-file-name").textContent = name || "";
+      if (!name) return;
+      const ext = name.split(".").pop().toLowerCase();
+      textPreview.hidden = !file || !["docx", "xlsx"].includes(ext);
+      const mime = { pdf: "application/pdf", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg" }[ext];
+      previewLink.textContent = mime ? "Preview" : (ext.startsWith("doc") ? "Download for Word" : "Download for Excel");
+      previewLink.removeAttribute("download");
+      if (file) {
+        // Avoid opening arbitrary user-supplied MIME types in the site's origin.
+        previewUrl = URL.createObjectURL(file.slice(0, file.size, mime || "application/octet-stream"));
+        previewLink.href = previewUrl;
+        if (!mime) previewLink.download = file.name;
+      } else {
+        previewLink.href = SB.API + "?r=activities/" + savedFile.id + "/attachment&inline=1";
+      }
+    }
+    attachment.addEventListener("change", () => {
+      const file = attachment.files[0];
+      if (file && (!/\.(pdf|docx?|xlsx?|jpe?g|png)$/i.test(file.name) || !file.size || file.size > 5 * 1024 * 1024)) {
+        attachment.value = "";
+        toast("Choose a nonempty PDF, Word, Excel, JPG or PNG file up to 5 MB.", "error");
+      }
+      displayAttachment();
+    });
+    $("activity-file-remove").addEventListener("click", () => {
+      // Removing an unsaved replacement restores the original file.
+      if (!attachment.files.length) removed = true;
+      attachment.value = "";
+      displayAttachment();
+      attachment.focus();
+    });
+    for (const id of ["btn-close-activity-modal", "btn-cancel-activity-modal"]) {
+      $(id).addEventListener("click", clearPreview);
+    }
+
     // Native date and time inputs provide one appropriate picker each.
     function setActivityDateTime(field, value) {
       const [datePart = "", timePart = ""] = inputDT(value).split("T");
@@ -155,6 +230,9 @@
 
     function openForm(a) {
       form.reset();
+      savedFile = a;
+      removed = false;
+      displayAttachment();
       $("field-activity-id").value = a ? a.id : "";
       $("activity-modal-title").textContent = a ? "Edit Reporting Activity" : "New Reporting Activity";
       $("barangayErrorMsg").hidden = true;
@@ -216,7 +294,25 @@
             cancelText: "Edit"
           });
       if (!ok) return;
-      await api(id ? `activities/${id}` : "activities", id ? "PUT" : "POST", body);
+      const save = form.querySelector('button[type="submit"]');
+      if (save.disabled) return;
+      const file = attachment.files[0];
+      let payload = body;
+      if (file) {
+        payload = new FormData();
+        for (const [key, value] of Object.entries(body)) {
+          if (key === "barangayIds") value.forEach(bid => payload.append("barangayIds[]", bid));
+          else if (value != null) payload.append(key, value);
+        }
+        payload.append("attachment", file);
+      } else if (removed) body.removeAttachment = true;
+      save.disabled = true;
+      try {
+        await api(id ? `activities/${id}` : "activities", id ? "PUT" : "POST", payload);
+      } finally {
+        save.disabled = false;
+      }
+      clearPreview();
       modal("activity-modal", false);
       toast(id ? "Activity saved." : "Activity created.", "success");
       load();

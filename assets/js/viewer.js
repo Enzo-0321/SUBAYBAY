@@ -51,23 +51,11 @@ updateNavigation();
 const API_URL = document.currentScript.src.replace(/assets\/js\/viewer\.js.*$/, "") + "api/index.php";
 async function publicApi(route) {
   const [path, query] = route.split("?");
-  const response = await fetch(`${API_URL}?r=${path}${query ? "&" + query : ""}`, { credentials: "same-origin" });
+  const response = await fetch(`${API_URL}?r=${path}${query ? "&" + query : ""}`, { credentials: "same-origin", cache: "no-store" });
   if (!response.ok) throw new Error("Request failed: " + response.status);
   return response.json();
 }
-const barangayPositions = [
-  ["captain", "Barangay Captain"],
-  ...Array.from({ length: 7 }, (_, i) => [`kagawad${i + 1}`, `Barangay Kagawad ${i + 1}`]),
-  ["secretary", "Barangay Secretary"],
-  ["treasurer", "Barangay Treasurer"]
-];
-const skPositions = [
-  ["skChairman", "SK Chairman"],
-  ...Array.from({ length: 7 }, (_, i) => [`skKagawad${i + 1}`, `SK Kagawad ${i + 1}`]),
-  ["skSecretary", "SK Secretary"],
-  ["skTreasurer", "SK Treasurer"]
-];
-let barangayNames = [];
+
 const barangayIdByName = new Map();
 const rosterBarangay = byId("roster-barangay");
 const rosterTerm = byId("roster-term");
@@ -86,113 +74,112 @@ function observeReveal(target) {
 }
 
 
-function renderOfficialGrid(list, entries) {
-  const cards = document.createDocumentFragment();
+let openOfficialId;
+function populateProfile(o, portrait, label) {
+  byId("profile-portrait").replaceChildren(portrait.cloneNode(true));
+  byId("profile-name").textContent = o.name;
+  byId("profile-role").textContent = [label, o.barangay, o.committee, o.term].filter(Boolean).join(" • ");
+  for (const field of ["phone", "email"]) {
+    const value = byId("profile-" + field);
+    value.parentElement.hidden = !o[field];
+    value.textContent = o[field] || "";
+  }
+  openOfficialId = o.id;
+}
 
-  for (const { label, details, role, barangay } of entries) {
+function renderOfficialGrid(list, officials, overview = false) {
+  const cards = document.createDocumentFragment();
+  for (const o of officials) {
     const item = document.createElement("li");
     const card = document.createElement("button");
-    const portrait = document.createElement("span");
-    const title = document.createElement("strong");
-    const name = document.createElement("span");
-    const contact = document.createElement("span");
-    const phone = document.createElement("span");
-    const email = document.createElement("span");
-    const profileName = details[role] || "Name to be added";
-    const profilePhone = details[role + "Phone"] || "To be added";
-    const profileEmail = details[role + "Email"] || "To be added";
-    const photoPath = details[role + "Photo"];
-
     card.type = "button";
-    if (barangay) {
-      card.value = barangay;
+    card.className = "official-card";
+    const portrait = document.createElement("span");
+    portrait.className = "official-portrait";
+    portrait.setAttribute("aria-hidden", "true");
+    if (o.hasPhoto) {
+      const photo = document.createElement("img");
+      photo.src = API_URL + "?r=public/officials/" + o.id + "/photo&v=" + encodeURIComponent(o.photoVersion);
+      photo.alt = "";
+      photo.onerror = () => photo.remove();
+      portrait.append(photo);
+    }
+    const label = [o.position, o.rank].filter(Boolean).join(" ");
+    if (overview) {
+      card.value = o.barangay;
     } else {
       card.setAttribute("aria-haspopup", "dialog");
       card.addEventListener("click", () => {
-        byId("profile-portrait").replaceChildren(portrait.cloneNode(true));
-        byId("profile-name").textContent = profileName;
-        byId("profile-role").textContent = label;
-        byId("profile-phone").textContent = profilePhone;
-        byId("profile-email").textContent = profileEmail;
+        populateProfile(o, portrait, label);
         officialProfile.showModal();
       });
+      if (officialProfile.open && openOfficialId === o.id) populateProfile(o, portrait, label);
     }
-    card.className = "official-card";
-    portrait.className = "official-portrait";
-    portrait.setAttribute("aria-hidden", "true");
-    if (photoPath) {
-      const photo = document.createElement("img");
-      photo.src = photoPath;
-      photo.alt = "";
-      portrait.append(photo);
-    }
-    title.textContent = label;
+    const title = document.createElement("strong");
+    title.textContent = overview ? o.barangay : label;
+    const name = document.createElement("span");
     name.className = "official-name";
-    name.textContent = profileName;
-    contact.className = "official-contact";
-    phone.textContent = "Contact number: " + profilePhone;
-    email.textContent = "Email: " + profileEmail;
-    contact.append(phone, email);
-    card.append(portrait, title, name, contact);
+    name.textContent = o.name;
+    card.append(portrait, title, name);
+    if (o.phone || o.email) {
+      const contact = document.createElement("span");
+      contact.className = "official-contact";
+      for (const [key, text] of [["phone","Contact number"], ["email","Email"]]) {
+        if (!o[key]) continue;
+        const line = document.createElement("span");
+        line.textContent = text + ": " + o[key];
+        contact.append(line);
+      }
+      card.append(contact);
+    }
     item.append(card);
     cards.append(item);
   }
-
   for (const card of list.children) scrollObserver?.unobserve(card);
   list.replaceChildren(cards);
   for (const card of list.children) observeReveal(card);
 }
 
-const POSITION_KEYS = {
-  "Barangay Captain": () => "captain", "Barangay Secretary": () => "secretary", "Barangay Treasurer": () => "treasurer",
-  "Barangay Kagawad": (o) => "kagawad" + o.rank, "SK Chairperson": () => "skChairman",
-  "SK Kagawad": (o) => "skKagawad" + o.rank, "SK Secretary": () => "skSecretary", "SK Treasurer": () => "skTreasurer"
-};
-function detailsFrom(officials) {
-  const details = {};
-  for (const o of officials) {
-    const key = POSITION_KEYS[o.position]?.(o);
-    if (!key) continue;
-    details[key] = o.name;
-    if (o.phone) details[key + "Phone"] = o.phone;
-    if (o.email) details[key + "Email"] = o.email;
-    if (o.hasPhoto) details[key + "Photo"] = API_URL + "?r=public/officials/" + o.id + "/photo";
-  }
-  return details;
-}
-
 let rosterRequest = 0;
+let lastRoster;
 async function renderRoster() {
   const barangay = rosterBarangay.value;
   const term = rosterTerm.value;
-  const termLabel = rosterTerm.selectedOptions[0]?.textContent ?? "";
   const ticket = ++rosterRequest;
-  captainGrid.hidden = Boolean(barangay);
-  rosterOfficials.hidden = !barangay;
-  rosterSk.hidden = !barangay;
-
+  const params = new URLSearchParams();
+  if (term && term !== rosterTerm.options[0]?.value) params.set("term", term);
+  if (barangay) params.set("barangayId", barangayIdByName.get(barangay));
   let data;
   try {
-    data = await publicApi("public/roster?" + new URLSearchParams({ term, ...(barangay ? { barangayId: barangayIdByName.get(barangay) } : {}) }));
+    data = await publicApi("public/roster?" + params);
   } catch {
+    if (ticket !== rosterRequest) return;
+    lastRoster = null;
+    captainGrid.hidden = rosterOfficials.hidden = rosterSk.hidden = true;
     rosterSelection.textContent = "The roster could not be loaded. Please try again later.";
     return;
   }
-  if (ticket !== rosterRequest) return;      // a newer selection replaced this one
-
+  if (ticket !== rosterRequest) return;
+  const snapshot = JSON.stringify([barangay, data]);
+  if (snapshot === lastRoster) return;
+  lastRoster = snapshot;
+  rosterTerm.replaceChildren(...data.terms.map((t,i) =>
+    new Option(t + (i === 0 ? " (current term)" : ""), t)));
+  rosterTerm.value = data.term;
+  const heading = barangay ? barangay + " Barangay Officials" : "Barangay Captains";
+  rosterSelection.textContent = [heading, rosterTerm.selectedOptions[0]?.textContent,
+    data.officials.length ? "" : "No officials recorded"].filter(Boolean).join(" • ");
+  captainGrid.hidden = !!barangay;
+  rosterOfficials.hidden = !barangay;
+  const sk = data.officials.filter(o => o.position.startsWith("SK "));
+  rosterSk.hidden = !barangay || !sk.length;
+  if (officialProfile.open && (!barangay || !data.officials.some(o => o.id === openOfficialId))) officialProfile.close();
   if (!barangay) {
-    rosterSelection.textContent = "Barangay Captains · " + termLabel;
-    const byBarangay = new Map(data.officials.map((o) => [o.barangay, detailsFrom([o])]));
-    renderOfficialGrid(captainGrid, barangayNames.map((name) => ({
-      label: name, details: byBarangay.get(name) ?? {}, role: "captain", barangay: name
-    })));
-    return;
+    renderOfficialGrid(captainGrid, data.officials.sort((a,b) => a.barangay.localeCompare(b.barangay, "fil")), true);
+  } else {
+    renderOfficialGrid(rosterOfficials, data.officials.filter(o => !o.position.startsWith("SK ")));
+    renderOfficialGrid(rosterSkOfficials, sk);
   }
-
-  const details = detailsFrom(data.officials);
-  rosterSelection.textContent = barangay + " Barangay Officials · " + termLabel;
-  renderOfficialGrid(rosterOfficials, barangayPositions.map(([role, label]) => ({ label, details, role })));
-  renderOfficialGrid(rosterSkOfficials, skPositions.map(([role, label]) => ({ label, details, role })));
 }
 
 rosterBarangay.addEventListener("change", renderRoster);
@@ -207,7 +194,6 @@ captainGrid.addEventListener("click", (event) => {
   renderRoster();
   rosterBarangay.focus();
 });
-// The first render happens in loadPublicData() once the barangay and term lists arrive.
 
 if ("IntersectionObserver" in window && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
   const revealTargets = document.querySelectorAll([
@@ -254,7 +240,6 @@ function renderAnnouncements() {
     const time = card.querySelector("time");
     time.dateTime = announcement.date;
     time.textContent = dayFormat.format(new Date(announcement.date));
-    card.querySelector(".badge").hidden = !announcement.sample;
     card.querySelector("h3").textContent = announcement.title;
     card.querySelector(".announcement-summary").textContent = announcement.summary;
     card.querySelector(".announcement-body").textContent = announcement.body;
@@ -277,7 +262,6 @@ function renderAnnouncements() {
 
 announcementMonth.addEventListener("change", renderAnnouncements);
 
-const rankingsByMonth = {};   // cache of public/rankings responses, keyed by YYYY-MM
 const rankingsMonth = byId("rankings-month");
 const rankingsPeriod = byId("rankings-period");
 const rankingRows = byId("rankings-rows");
@@ -297,73 +281,96 @@ for (const period of [...rankingMonths].sort().reverse()) {
   const label = monthFormat.format(new Date(period + "-01"));
   rankingsMonth.add(new Option(period === ongoingRankingMonth ? label + " · Ongoing" : label, period));
 }
-rankingsMonth.value = ongoingRankingMonth;
-
+let rankingRequest = 0;
+let lastRankings;
 async function renderRankings() {
+  const ticket = ++rankingRequest;
   const period = rankingsMonth.value;
-  if (!rankingsByMonth[period]) {
-    try { rankingsByMonth[period] = (await publicApi("public/rankings?month=" + period)).rankings; }
-    catch { rankingsByMonth[period] = []; }
+  let data;
+  try {
+    data = await publicApi("public/rankings" + (period ? "?month=" + period : ""));
+  } catch {
+    if (ticket !== rankingRequest) return;
+    lastRankings = null;
+    rankingRows.replaceChildren();
+    rankingsStatus.hidden = false;
+    rankingsStatus.textContent = "Rankings could not be loaded. Please try again later.";
+    return;
   }
-  if (period !== rankingsMonth.value) return;   // the visitor already picked another month
-  const rankings = rankingsByMonth[period];
-  const ranksByBarangay = new Map(rankings.map(({ barangay, rank }) => [barangay, rank]));
-  const results = barangayNames.map((barangay) => ({
-    barangay,
-    rank: ranksByBarangay.get(barangay) ?? null
-  })).sort((a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity)
-    || a.barangay.localeCompare(b.barangay, "fil"));
-
+  if (ticket !== rankingRequest) return;
+  const snapshot = JSON.stringify(data);
+  if (snapshot === lastRankings) return;
+  lastRankings = snapshot;
   rankingsPeriod.textContent = rankingsMonth.selectedOptions[0].textContent;
-  rankingsStatus.hidden = results.some(({ rank }) => rank !== null);
+  rankingsStatus.hidden = data.rankings.some(r => r.rank !== null);
+  rankingsStatus.textContent = "No scored reports for this period.";
   rankingRows.replaceChildren();
-
-  for (const { rank, barangay } of results) {
+  for (const r of data.rankings) {
     const row = rankingRows.insertRow();
-    const rankCell = row.insertCell();
-    if (rank !== null) rankCell.textContent = rank;
-    row.insertCell().textContent = barangay;
+    row.insertCell().textContent = r.rank ?? "—";
+    row.insertCell().textContent = r.barangay;
+    row.insertCell().textContent = r.points.toFixed(1) + " / " + r.possible.toFixed(1);
+    row.insertCell().textContent = r.compliance === null ? "—" : r.compliance + "%";
   }
 }
-
 rankingsMonth.addEventListener("change", renderRankings);
 
-/* ---- load everything the page shows from the database, then draw it ---- */
-async function loadPublicData() {
+async function loadOffice() {
+  const office = await publicApi("public/office");
+  const name = byId("office-name");
+  name.hidden = !office?.name;
+  name.textContent = office?.name || "";
+  const email = byId("office-email");
+  email.hidden = !office?.email;
+  if (office?.email && email.textContent !== office.email) {
+    const link = document.createElement("a");
+    link.href = "mailto:" + office.email;
+    link.textContent = office.email;
+    email.replaceChildren(link);
+  } else if (!office?.email) email.replaceChildren();
+}
+
+async function loadBarangays() {
+  const barangays = await publicApi("barangays");
+  for (const b of barangays) {
+    barangayIdByName.set(b.name, b.id);
+    rosterBarangay.add(new Option(b.name, b.name));
+  }
+  document.querySelectorAll(".barangay-strip").forEach(list => {
+    list.replaceChildren(...barangays.map(b => Object.assign(document.createElement("li"), { textContent: b.name })));
+  });
+}
+
+async function loadAnnouncements() {
   try {
-    const [barangays, roster, updates] = await Promise.all([
-      publicApi("barangays"), publicApi("public/roster"), publicApi("public/updates")
-    ]);
-    barangayNames = barangays.map((b) => b.name).sort((a, b) => a.localeCompare(b, "fil"));
-    barangays.forEach((b) => barangayIdByName.set(b.name, b.id));
-
-    document.querySelectorAll(".barangay-strip").forEach((list) => {
-      list.replaceChildren(...barangayNames.map((name) => Object.assign(document.createElement("li"), { textContent: name })));
-    });
-    for (const name of barangayNames) rosterBarangay.add(new Option(name, name));
-
-    rosterTerm.replaceChildren(...roster.terms.map((t, i) =>
-      new Option(t.replace("-", "–") + (i === 0 ? " (current term)" : ""), t)));
-
-    publishedAnnouncements = updates.map((u) => ({
+    const updates = await publicApi("public/updates");
+    publishedAnnouncements = updates.map(u => ({
       date: u.publishedAt.slice(0, 10),
       title: u.title,
       summary: u.body.length > 140 ? u.body.slice(0, 139) + "…" : u.body,
       body: u.body,
-      sample: false,
       attachmentName: u.attachmentName,
       attachmentUrl: u.attachmentName ? API_URL + "?r=public/updates/" + u.id + "/file&inline=1" : null
     }));
     fillAnnouncementMonths();
-  } catch (error) {
-    console.error(error);
+    renderAnnouncements();
+  } catch {
     announcementStatus.textContent = "Announcements could not be loaded. Please try again later.";
   }
+}
+
+function refreshPublicData() {
+  if (document.hidden) return;
+  if (!barangayIdByName.size) loadBarangays().catch(console.error);
+  loadOffice().catch(console.error);
   renderRoster();
-  renderAnnouncements();
   renderRankings();
 }
-loadPublicData();
+loadAnnouncements();
+refreshPublicData();
+setInterval(refreshPublicData, 30000);
+document.addEventListener("visibilitychange", refreshPublicData);
+window.addEventListener("pageshow", event => { if (event.persisted) refreshPublicData(); });
 
 document.querySelectorAll(".photo-track").forEach((track) => {
   const copy = track.firstElementChild.cloneNode(true);

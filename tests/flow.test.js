@@ -168,7 +168,7 @@ const noerr = (label, p) => ok(`${label}: no JS errors`, p.errors.length === 0, 
   click(p, p.doc.querySelector('#cap-updates-list [data-update-id]')); ok('update modal opens', p.$('cap-update-modal').style.display === 'flex');
   noerr('captain updates', p); p.close();
   p = await open('captain/account.html', capJar);
-  ok('captain account + password card', text(p, 'cap-acc-barangay') === 'Binanuaan' && !!p.$('sb-password-form'));
+  ok('captain account + support card', text(p, 'cap-acc-barangay') === 'Binanuaan' && !!p.doc.querySelector('.account-help a'));
   noerr('captain account', p); p.close();
 
   /* ---------- wrong-portal and signed-out guards ---------- */
@@ -187,7 +187,7 @@ const noerr = (label, p) => ok(`${label}: no JS errors`, p.errors.length === 0, 
   ok('viewer: rankings has 15 rows, ranked ones first', p.doc.querySelectorAll('#rankings-rows tr').length === 15);
   p.$('roster-barangay').value = 'Binanuaan'; p.$('roster-barangay').dispatchEvent(new p.win.Event('change')); await sleep(700);
   ok('viewer: Binanuaan council shown', p.doc.querySelectorAll('#roster-officials .official-card').length === 10 && !/Name to be added/.test(text(p, 'roster-officials').split('Barangay Secretary')[0]), text(p, 'roster-selection'));
-  ok('viewer: SK section filled from DB', /SK Chairman/.test(text(p, 'roster-sk-officials')) && !/Name to be added/.test(text(p, 'roster-sk-officials').slice(0, 200)));
+  ok('viewer: SK section filled from DB', /SK Chairperson/.test(text(p, 'roster-sk-officials')) && !/Name to be added/.test(text(p, 'roster-sk-officials').slice(0, 200)));
   p.close();
 
   /* ---------- login page ---------- */

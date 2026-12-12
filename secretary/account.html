@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="../assets/css/style.css?v=recurrence-nav-3" />
   <link rel="stylesheet" href="../assets/css/secretary.css?v=recurrence-nav-3" />
   <link rel="stylesheet" href="../assets/css/barangay-responsive.css?v=recurrence-nav-3" />
+  <link rel="stylesheet" href="../assets/css/staff-account.css?v=1" />
 </head>
 <body data-role="secretary" data-tab="account">
   <div class="app-layout" id="app-shell">
@@ -17,63 +18,20 @@
           <h1>Account</h1>
           <p class="subtitle">View your assigned barangay and account details.</p>
         </div>
-        <div class="header-meta" style="display:flex;align-items:center;gap:14px;">
-          <span><span class="live-date"></span></span>
-          <span title="Notifications" style="font-size:16px;cursor:pointer;">🔔</span>
+        <div class="account-tools">
+          <span class="live-date"></span>
+          <a href="updates.html" aria-label="Notifications" title="Updates">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M14 21a2 2 0 0 1-4 0"/></svg>
+          </a>
         </div>
       </header>
-
-      <!-- Account Details & Support Grid -->
-      <div class="sb-account-grid">
-        <section class="sec-account-card">
-          <div class="sb-card-head">
-            <h2 class="sec-account-card-title" style="margin:0;">Account Details</h2>
-            <p class="sb-card-sub">Official Barangay Secretary credentials assigned by DILG Talisay.</p>
-          </div>
-
-          <div class="sec-account-rows" id="sec-account-details-list">
-            <div class="sec-account-row">
-              <span class="sec-account-label">Display Name</span>
-              <span class="sec-account-value" id="sec-acc-display-name">—</span>
-            </div>
-
-            <div class="sec-account-row">
-              <span class="sec-account-label">Assigned Barangay</span>
-              <span class="sec-account-value" id="sec-acc-barangay">—</span>
-            </div>
-
-            <div class="sec-account-row">
-              <span class="sec-account-label">Role</span>
-              <span class="sec-account-value" id="sec-acc-role">—</span>
-            </div>
-
-            <div class="sec-account-row">
-              <span class="sec-account-label">Username</span>
-              <span class="sec-account-value" id="sec-acc-username">—</span>
-            </div>
-
-            <div class="sec-account-row">
-              <span class="sec-account-label">Account Status</span>
-              <span class="sec-account-status-badge" id="sec-acc-status">—</span>
-            </div>
-          </div>
-        </section>
-
-        <!-- Support Help Card -->
-        <aside class="sec-account-help sb-support-banner">
-          <div class="sec-account-help-title">Need help signing in?</div>
-          <p class="sec-account-help-text">
-            Barangay Secretary accounts cannot reset passwords on their own. If you forget your password or get locked out, contact the DILG Municipal Office (Talisay, Camarines Norte) so the Super Admin can reset your password.
-          </p>
-        </aside>
-      </div>
+      <div id="staff-account"></div>
     </main>
   </div>
 
   <script src="../assets/js/layout.js?v=recurrence-nav-3"></script>
-  <script src="../assets/js/core.js?v=recurrence-nav-3"></script>
-  <script src="../assets/js/pages/secretary.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/core.js?v=account-4"></script>
+  <script src="../assets/js/pages/staff-account.js?v=1"></script>
   <script src="../assets/chatbot/loader.js?v=chat-ui-3" defer></script>
-  <script src="../assets/chatbot/loader.js" defer></script>
 </body>
 </html>
