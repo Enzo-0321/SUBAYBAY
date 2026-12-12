@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | SUBAYBAY</title>
+  <link rel="stylesheet" href="assets/css/login.css?v=login-header-seal">
+  <script src="assets/js/auth.js?v=recurrence-nav-3" defer></script>
+  <script src="assets/js/login.js?v=recurrence-nav-3" defer></script>
+</head>
+<body>
+  <header class="brand">
+    <div class="brand-logos">
+      <img class="dilg" src="assets/img/dilg-logo.png" alt="DILG seal" width="56" height="56">
+      <img class="talisay-seal" src="assets/img/talisay-logo.png" alt="Talisay municipal seal" width="56" height="56">
+      <img class="bagong-pilipinas" src="assets/img/bgpilipinas.jpg" alt="Bagong Pilipinas logo" width="64" height="56">
+    </div>
+    <div>
+      <strong>SUBAYBAY</strong>
+      <span>Department of the Interior and Local Government</span>
+      <span>Poblacion, Talisay, Camarines Norte</span>
+    </div>
+  </header>
+  <main>
+    <section class="card" aria-labelledby="sign-in-title">
+      <img
+        class="seal"
+        src="assets/img/talisay-logo.png"
+        alt="Municipal seal of Talisay"
+        width="70"
+        height="70"
+      >
+      <h1 id="sign-in-title">Sign in</h1>
+      <p class="intro">Sign in with your assigned portal credentials.</p>
+      <form id="sign-in" method="post">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          name="username"
+          autocomplete="username"
+          autocapitalize="none"
+          spellcheck="false"
+          placeholder="Enter your username"
+          required
+        >
+        <label for="password">Password</label>
+        <div class="password-field">
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Enter your password"
+            required
+          >
+          <button type="button" class="visibility" aria-controls="password" aria-label="Show password">
+            <span class="eye" aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="help">Need help signing in? Contact the DILG office.</p>
+        <button class="primary" type="submit">Sign in</button>
+        <p id="login-status" class="status" role="status"></p>
+      </form>
+      <div class="options">
+        <button type="button" class="text-button" data-dialog="reset">Forgot password?</button>
+      </div>
+      <div class="divider" aria-hidden="true">or</div>
+      <button type="button" class="secondary" id="continue-viewer">Continue as Viewer</button>
+    </section>
+  </main>
+  <footer>
+    <p>Department of the Interior and Local Government &middot; &copy; 2026</p>
+    <nav aria-label="Support">
+      <button class="text-button" data-dialog="help">Help</button>
+      <button class="text-button" data-dialog="privacy">Privacy</button>
+      <button class="text-button" data-dialog="contacts">Contacts</button>
+    </nav>
+  </footer>
+  <dialog id="info" aria-labelledby="dialog-title">
+    <button type="button" class="close" aria-label="Close">&times;</button>
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-copy"></p>
+  </dialog>
+  <script src="assets/chatbot/loader.js?v=chat-ui-3" defer></script>
+</body>
+</html>

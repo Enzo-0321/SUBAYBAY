@@ -1,0 +1,398 @@
+/* =========================================================
+   BARANGAY SECRETARY PORTAL STYLES
+   ========================================================= */
+
+/* Dashboard KPI Cards & Updates Feed */
+.sec-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.sec-kpi-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 22px;
+}
+
+.sec-kpi-label { font-size: 13px; font-weight: 500; color: var(--text-muted); margin-bottom: 8px; }
+.sec-kpi-value { font-size: 28px; font-weight: 700; color: var(--text-main); line-height: 1.1; }
+.sec-kpi-value.overdue-num { color: var(--crimson); }
+
+.card-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.card-header-right { display: flex; align-items: center; gap: 18px; }
+.muted-hint { font-size: 12px; color: var(--text-muted); }
+.crimson-link { font-size: 13px; font-weight: 600; color: var(--crimson); text-decoration: none; }
+.crimson-link:hover { text-decoration: underline; }
+.status-closed-text { font-size: 12px; color: #94A3B8; font-weight: 500; }
+
+.updates-feed-list { display: flex; flex-direction: column; }
+.update-feed-item { padding: 16px 0; border-top: 1px solid var(--border); }
+.update-feed-item:first-child { padding-top: 8px; border-top: none; }
+.update-feed-item:last-child { padding-bottom: 4px; }
+.update-feed-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.scope-pill-blue { background: #DBEAFE; color: #1D4ED8; padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+.scope-pill-crimson { background: #FEE2E2; color: #DC2626; padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+.update-feed-date { font-size: 12px; color: var(--text-muted); }
+.update-feed-title { font-size: 14px; font-weight: 700; color: var(--text-main); margin-bottom: 3px; }
+.update-feed-body { font-size: 13px; color: var(--text-muted); line-height: 1.45; }
+
+/* Filter Card & 4-Column Grid */
+.sec-filter-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 20px 22px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.sec-filter-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr 1fr 1fr;
+  gap: 16px;
+}
+
+.sec-filter-field { display: flex; flex-direction: column; gap: 8px; }
+.sec-filter-field label { font-size: 12px; font-weight: 600; color: #334155; }
+
+.sec-input,
+.sec-select {
+  width: 100%;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #1E293B;
+  background-color: #FFFFFF;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sec-input::placeholder { color: #94A3B8; }
+
+.sec-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  cursor: pointer;
+}
+
+.sec-input:focus,
+.sec-select:focus {
+  outline: none;
+  border-color: #0B1324;
+  box-shadow: 0 0 0 3px rgba(11, 19, 36, 0.06);
+}
+
+/* Table Card & Header Strip */
+.sec-table-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.sec-req-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+
+.sec-req-table thead th {
+  background: #F8FAFC;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  text-align: left;
+  padding: 13px 14px;
+  border-top: 1px solid #F1F5F9;
+  border-bottom: 1px solid #E2E8F0;
+  line-height: 1.35;
+}
+
+.sec-req-table thead th:first-child { border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
+.sec-req-table thead th:last-child { border-top-right-radius: 8px; border-bottom-right-radius: 8px; text-align: right; }
+
+.sec-req-table tbody td {
+  padding: 18px 14px;
+  border-bottom: 1px solid #F1F5F9;
+  font-size: 13px;
+  color: #1E293B;
+  vertical-align: middle;
+  line-height: 1.45;
+}
+
+.sec-req-table tbody tr:hover { background-color: #FAFBFD; }
+.sec-activity-title { font-weight: 600; color: #0F172A; max-width: 175px; }
+.sec-date-stack { color: #64748B; font-size: 13px; line-height: 1.5; }
+.sec-remarks-cell { font-size: 13px; line-height: 1.45; color: #64748B; max-width: 150px; }
+
+/* Status Pills */
+.sec-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sec-pill-multiline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 5px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.sec-pill-overdue { background: #FEE2E2; color: #DC2626; }
+.sec-pill-pending { background: #FEF3C7; color: #D97706; }
+.sec-pill-submitted { background: #DCFCE7; color: #15803D; }
+.sec-pill-review { background: #DBEAFE; color: #1D4ED8; }
+
+/* Actions & Footer Pagination */
+.sec-action-cell { display: flex; align-items: center; justify-content: flex-end; gap: 16px; }
+.sec-action-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #64748B;
+  cursor: pointer;
+  text-align: center;
+}
+.sec-action-link:hover { color: #0F172A; text-decoration: underline; }
+.sec-closed-text { font-size: 12px; line-height: 1.35; color: #94A3B8; text-align: right; min-width: 78px; }
+.sec-late-warning { font-size: 11px; line-height: 1.3; color: #E11D48; font-weight: 500; text-align: center; }
+
+.sec-btn-submit {
+  background: #D31B33;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  text-align: center;
+}
+.sec-btn-submit:hover { background: #B9152B; }
+
+.sec-table-footer {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin-top: 18px;
+  padding-top: 6px;
+}
+.sec-showing-text { font-size: 13px; color: #64748B; }
+.sec-pagination { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.sec-page-btn {
+  height: 32px;
+  min-width: 32px;
+  padding: 0 12px;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #64748B;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.sec-page-btn.active { background: #D31B33; border-color: #D31B33; color: #FFFFFF; font-weight: 600; }
+.sec-page-btn:disabled { color: #94A3B8; cursor: default; }
+
+/* Modals */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  background: #FFFFFF;
+  border-radius: 14px;
+  width: 100%;
+  padding: 22px 24px;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #E2E8F0;
+}
+.modal-header h3 { margin: 0; font-size: 16px; font-weight: 700; color: #0F172A; }
+.modal-close-btn { background: none; border: none; font-size: 22px; line-height: 1; color: #64748B; cursor: pointer; }
+.sec-modal-meta-box {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #1E293B;
+}
+.sec-late-alert {
+  margin-top: 12px;
+  background: #FFF7ED;
+  border: 1px solid #FED7AA;
+  color: #9A3412;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12px;
+}
+.sec-revision-alert {
+  margin-top: 12px;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #991B1B;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+/* =====================================================================
+   UI/UX Refinement Patch: Centered Pagination, Action Alignment & Account Grid
+   ===================================================================== */
+
+/* Centered pagination controls below tables across all portals */
+.sec-table-footer,
+.cap-table-footer,
+.pagination-bar,
+.table-footer-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.sec-pagination,
+.cap-pagination-controls,
+.pagination-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 auto;
+}
+
+/* Responsive 2-column Account Grid (Account Details + Change Password) */
+.sb-account-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+  margin-bottom: 20px;
+}
+
+.sb-account-grid > section {
+  margin-bottom: 0 !important;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.sb-card-head {
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.sb-password-body {
+  padding: 16px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.sec-account-card .sb-password-body {
+  padding: 0;
+}
+
+.sb-password-hint {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: #64748B;
+  line-height: 1.45;
+}
+
+.sb-password-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.sb-password-form .sb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sb-password-form .sb-field label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.sb-password-form .sb-field input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: #0F172A;
+  background: #FFFFFF;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sb-password-form .sb-field input:focus {
+  outline: none;
+  border-color: #1E3A8A;
+  box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+}
+
+.sb-password-actions {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.sb-support-banner {
+  margin-top: 0;
+}
+
+@media (max-width: 900px) {
+  .sb-account-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+#sec-dashboard-updates-list .update-feed-item + .update-feed-item { border-top: 1px solid #cbd5e1; }

@@ -1,0 +1,11 @@
+# Uploaded reports/attachments are private data - never commit them
+api/storage/uploads/*
+!api/storage/uploads/.htaccess
+!api/storage/uploads/index.php
+
+# Local editor / OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

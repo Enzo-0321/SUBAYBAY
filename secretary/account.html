@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUBAYBAY — Account</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=recurrence-nav-3" />
+  <link rel="stylesheet" href="../assets/css/secretary.css?v=recurrence-nav-3" />
+  <link rel="stylesheet" href="../assets/css/barangay-responsive.css?v=recurrence-nav-3" />
+</head>
+<body data-role="secretary" data-tab="account">
+  <div class="app-layout" id="app-shell">
+    <!-- Sidebar injected by layout.js -->
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <h1>Account</h1>
+          <p class="subtitle">View your assigned barangay and account details.</p>
+        </div>
+        <div class="header-meta" style="display:flex;align-items:center;gap:14px;">
+          <span><span class="live-date"></span></span>
+          <span title="Notifications" style="font-size:16px;cursor:pointer;">🔔</span>
+        </div>
+      </header>
+
+      <!-- Account Details & Support Grid -->
+      <div class="sb-account-grid">
+        <section class="sec-account-card">
+          <div class="sb-card-head">
+            <h2 class="sec-account-card-title" style="margin:0;">Account Details</h2>
+            <p class="sb-card-sub">Official Barangay Secretary credentials assigned by DILG Talisay.</p>
+          </div>
+
+          <div class="sec-account-rows" id="sec-account-details-list">
+            <div class="sec-account-row">
+              <span class="sec-account-label">Display Name</span>
+              <span class="sec-account-value" id="sec-acc-display-name">—</span>
+            </div>
+
+            <div class="sec-account-row">
+              <span class="sec-account-label">Assigned Barangay</span>
+              <span class="sec-account-value" id="sec-acc-barangay">—</span>
+            </div>
+
+            <div class="sec-account-row">
+              <span class="sec-account-label">Role</span>
+              <span class="sec-account-value" id="sec-acc-role">—</span>
+            </div>
+
+            <div class="sec-account-row">
+              <span class="sec-account-label">Username</span>
+              <span class="sec-account-value" id="sec-acc-username">—</span>
+            </div>
+
+            <div class="sec-account-row">
+              <span class="sec-account-label">Account Status</span>
+              <span class="sec-account-status-badge" id="sec-acc-status">—</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Support Help Card -->
+        <aside class="sec-account-help sb-support-banner">
+          <div class="sec-account-help-title">Need help signing in?</div>
+          <p class="sec-account-help-text">
+            Barangay Secretary accounts cannot reset passwords on their own. If you forget your password or get locked out, contact the DILG Municipal Office (Talisay, Camarines Norte) so the Super Admin can reset your password.
+          </p>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/layout.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/core.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/pages/secretary.js?v=recurrence-nav-3"></script>
+  <script src="../assets/chatbot/loader.js?v=chat-ui-3" defer></script>
+</body>
+</html>

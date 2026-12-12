@@ -1,0 +1,33 @@
+# SUBAYBAY - basic hardening (works on XAMPP and InfinityFree / Apache)
+Options -Indexes
+
+<IfModule mod_headers.c>
+    SetEnvIf Request_URI "(^|/)(super-admin|captain|secretary)/[^/]+\.html$" protected_staff_page
+    Header always set Cache-Control "no-store, private, max-age=0, must-revalidate" env=protected_staff_page
+    Header always set Pragma "no-cache" env=protected_staff_page
+    SetEnvIf Request_URI "(^|/)(login\.html|viewer/viewer\.html)$" public_entry_page
+    Header set Cache-Control "no-cache" env=public_entry_page
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "same-origin"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_URI} ^(.*)/index\.html$
+    RewriteRule ^index\.html$ %1/viewer/viewer.html [R=302,L]
+
+    # Keep original staff URLs/history; validate the session before serving HTML.
+    RewriteRule ^(super-admin|captain|secretary)/[a-z-]+\.html$ staff-page.php [L,NC]
+</IfModule>
+
+# Never serve SQL dumps, markdown or dotfiles
+<FilesMatch "\.(sql|md|log|bak)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

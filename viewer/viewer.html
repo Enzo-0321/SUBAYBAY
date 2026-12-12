@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1b2d">
+  <title>SUBAYBAY | Public Viewer</title>
+  <link rel="stylesheet" href="../assets/css/viewer.css?v=subaybay-login-logo">
+  <link rel="stylesheet" href="../assets/css/viewer-login.css?v=login-header-seal">
+  <script src="../assets/js/auth.js?v=recurrence-nav-3" defer></script>
+  <script src="../assets/js/viewer.js" defer></script>
+  <script src="../assets/js/login.js?v=recurrence-nav-3" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home">
+        <img class="dilg" src="../assets/img/dilg-logo.png" alt="DILG seal">
+        <img src="../assets/img/talisay-logo.png" alt="Talisay municipal seal">
+        <img class="bagong-pilipinas" src="../assets/img/bgpilipinas.jpg" alt="Bagong Pilipinas logo">
+        <span><strong>SUBAYBAY</strong><small>Department of the Interior and Local Government</small></span>
+      </a>
+      <button class="menu" aria-expanded="false" aria-controls="site-nav" type="button">Menu ☰</button>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#roster">Barangay Roster</a>
+        <a href="#announcements">Announcements</a>
+        <a href="#rankings">Barangay Rankings</a>
+      </nav>
+      <button class="signin" type="button" id="openSigninModal" aria-haspopup="dialog" aria-controls="signinModal">Sign in ↗</button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="photo-wall" aria-hidden="true">
+        <div class="photo-row">
+          <div class="photo-track">
+            <div class="photo-set">
+              <img src="../assets/img/bg1.jpg" alt="">
+              <img src="../assets/img/bg2.jpg" alt="">
+              <img src="../assets/img/bg3.jpeg" alt="">
+            </div>
+          </div>
+        </div>
+        <div class="photo-row">
+          <div class="photo-track">
+            <div class="photo-set">
+              <img src="../assets/img/bg4.jpg" alt="">
+              <img src="../assets/img/bg5.jpg" alt="">
+            </div>
+          </div>
+        </div>
+        <div class="photo-row">
+          <div class="photo-track">
+            <div class="photo-set">
+              <img src="../assets/img/bg6.jpg" alt="">
+              <img src="../assets/img/bg7.jpg" alt="">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wrap hero-inner">
+        <p class="eyebrow">DILG TALISAY • CAMARINES NORTE</p>
+        <h1 id="hero-title">Official Barangay Compliance &amp; Advisories</h1>
+        <p class="hero-copy">Access published compliance summaries for all 15 barangays of Talisay, along with official municipal announcements.</p>
+        <div class="actions">
+          <a class="button primary" href="#announcements">View Announcements</a>
+          <a class="button outline" href="#roster">See Barangay Roster</a>
+        </div>
+      </div>
+    </section>
+    <section id="roster" aria-labelledby="roster-title">
+      <div class="wrap section roster-inner">
+        <h2 id="roster-title">Barangay Roster</h2>
+        <p class="roster-intro">View the captains of Talisay’s 15 barangays or browse each barangay’s council and Sangguniang Kabataan officials by term.</p>
+        <div class="roster-card">
+          <div class="roster-filters">
+            <label for="roster-barangay">Barangay
+              <span class="filter-select"><select id="roster-barangay"><option value="">All barangays</option></select></span>
+            </label>
+            <label for="roster-term">Term
+              <span class="filter-select"><select id="roster-term"></select></span>
+            </label>
+          </div>
+          <div id="roster-results">
+            <h3 id="roster-selection" aria-live="polite">Barangay Captains</h3>
+            <ul id="captain-grid" class="official-grid" aria-labelledby="roster-selection" role="list"></ul>
+            <ul id="roster-officials" class="official-grid" aria-labelledby="roster-selection" role="list" hidden></ul>
+            <div id="roster-sk" hidden>
+              <h3 id="roster-sk-title">Sangguniang Kabataan</h3>
+              <ul id="roster-sk-officials" class="official-grid" aria-labelledby="roster-sk-title" role="list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="announcements" id="announcements" aria-labelledby="announcements-title">
+      <div class="wrap section">
+        <div class="heading announcement-heading">
+          <h2 id="announcements-title">Municipal Announcements</h2>
+          <label class="month-filter" for="announcement-month">Filter by month
+            <span class="filter-select"><select id="announcement-month">
+              <option value="">All months</option>
+            </select></span>
+          </label>
+        </div>
+        <p id="announcement-status" class="announcement-status" role="status"></p>
+        <div id="announcement-grid" class="announcement-grid"></div>
+        <template id="announcement-template">
+          <article>
+            <div class="announcement-meta"><span class="badge" hidden>Sample announcement</span><time></time></div>
+            <h3></h3>
+            <p class="announcement-summary"></p>
+            <details><summary>Read announcement</summary><p class="announcement-body"></p></details>
+          </article>
+        </template>
+      </div>
+    </section>
+    <section class="wrap section" id="rankings" aria-labelledby="rankings-title">
+      <div class="heading rankings-heading">
+        <h2 id="rankings-title">Barangay Rankings</h2>
+        <label class="month-filter" for="rankings-month">Filter by month
+          <span class="filter-select"><select id="rankings-month"></select></span>
+        </label>
+      </div>
+      <div class="rankings-card">
+        <table id="rankings-table" aria-labelledby="rankings-title rankings-period">
+          <caption id="rankings-period" aria-live="polite">Monthly rankings</caption>
+          <thead><tr><th scope="col">Rank</th><th scope="col">Barangay</th></tr></thead>
+          <tbody id="rankings-rows"></tbody>
+        </table>
+        <p id="rankings-status" role="status">No published rankings for this month.</p>
+      </div>
+    </section>
+  </main>
+  <dialog id="official-profile" class="official-profile" aria-labelledby="profile-name">
+    <div class="profile-content">
+      <form method="dialog">
+        <button class="profile-close" type="submit" aria-label="Close profile" autofocus>×</button>
+      </form>
+      <div id="profile-portrait" class="profile-portrait"></div>
+      <h2 id="profile-name"></h2>
+      <p id="profile-role" class="profile-role"></p>
+      <dl class="profile-contact">
+        <div><dt>Contact number</dt><dd id="profile-phone"></dd></div>
+        <div><dt>Email</dt><dd id="profile-email"></dd></div>
+      </dl>
+    </div>
+  </dialog>
+
+  <dialog id="signinModal" class="login-screen" aria-labelledby="sign-in-title">
+    <header class="login-brand">
+      <div class="brand-logos">
+        <img class="dilg" src="../assets/img/dilg-logo.png" alt="DILG seal" width="48" height="48">
+        <img class="talisay-seal" src="../assets/img/talisay-logo.png" alt="Talisay municipal seal" width="48" height="48">
+        <img class="bagong-pilipinas" src="../assets/img/bgpilipinas.jpg" alt="Bagong Pilipinas logo" width="55" height="48">
+      </div>
+      <div>
+        <strong>SUBAYBAY</strong>
+        <span>Department of the Interior and Local Government</span>
+        <span>Poblacion, Talisay, Camarines Norte</span>
+      </div>
+    </header>
+    <div class="login-main">
+      <section class="card" aria-labelledby="sign-in-title">
+        <button type="button" class="close" id="close-sign-in" aria-label="Close sign in">&times;</button>
+        <img
+          class="login-wordmark"
+          src="../assets/img/subaybay_logo.png"
+          alt="SUBAYBAY"
+          width="216"
+          height="60"
+        >
+        <h2 id="sign-in-title">Sign in</h2>
+        <p class="intro">Sign in with your assigned portal credentials.</p>
+        <form id="sign-in" method="post">
+          <label for="username">Username</label>
+          <input
+            id="username"
+            name="username"
+            autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
+            autofocus
+            placeholder="Enter your username"
+            required
+          >
+          <label for="password">Password</label>
+          <div class="password-field">
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Enter your password"
+              required
+            >
+            <button type="button" class="visibility" aria-controls="password" aria-label="Show password">
+              <span class="eye" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p class="help">Need help signing in? Contact the DILG office.</p>
+          <button class="primary" type="submit">Sign in</button>
+          <p id="login-status" class="status" role="status"></p>
+        </form>
+        <div class="options">
+          <button type="button" class="text-button" data-dialog="reset">Forgot password?</button>
+        </div>
+      </section>
+    </div>
+    <footer>
+      <p>Department of the Interior and Local Government &middot; &copy; 2026</p>
+      <nav aria-label="Support">
+        <button class="text-button" data-dialog="help">Help</button>
+        <button class="text-button" data-dialog="privacy">Privacy</button>
+        <button class="text-button" data-dialog="contacts">Contacts</button>
+      </nav>
+    </footer>
+    <dialog id="info" aria-labelledby="dialog-title">
+      <button type="button" class="close" aria-label="Close">&times;</button>
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-copy"></p>
+    </dialog>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="wrap footer-wrap">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img class="footer-logo" src="../assets/img/bgpilipinas.jpg" alt="Bagong Pilipinas logo" width="60" height="60">
+          <div>
+            <strong>SUBAYBAY</strong>
+            <small class="footer-country">Republic of the Philippines</small>
+            <small>Department of the Interior and Local Government</small>
+            <p>Municipal Office of Talisay</p>
+          </div>
+        </div>
+        <div>
+          <h2>Visit the office</h2>
+          <address>First floor, Municipal Office of Talisay<br>Talisay, Camarines Norte</address>
+        </div>
+        <div>
+          <h2>Get in touch</h2>
+          <ul class="footer-links">
+            <li><a href="tel:+639308682213">0930 868 2213</a></li>
+            <li><a href="https://www.facebook.com/DILGTalisayCN.2026/about">DILG Talisay on Facebook ↗</a></li>
+            <li>dilg-talisay@example.org <small class="footer-placeholder">Email placeholder</small></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <ul class="footer-links footer-quick-links" aria-label="Quick links">
+          <li><a href="#roster">Barangay Roster</a></li>
+          <li><a href="#announcements">Announcements</a></li>
+          <li><a href="#rankings">Barangay Rankings</a></li>
+        </ul>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/chatbot/loader.js?v=chat-ui-3" defer></script>
+</body>
+</html>
+

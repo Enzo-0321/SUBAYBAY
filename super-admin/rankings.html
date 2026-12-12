@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUBAYBAY — Rankings</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=recurrence-nav-3" />
+  <link rel="stylesheet" href="../assets/css/super-admin.css?v=recurrence-nav-3" />
+</head>
+<body data-role="super-admin" data-tab="rankings">
+
+  <div id="app-shell" class="app-layout">
+    <main class="main-content">
+
+      <!-- Page Header -->
+      <header class="page-header">
+        <div>
+          <h1>Rankings</h1>
+          <p class="subtitle">Compare barangay compliance by activity and reporting period.</p>
+        </div>
+        <div class="header-meta"><span class="live-date"></span> 🔔</div>
+      </header>
+
+      <!-- 3-Column Filter Card -->
+      <section class="rankings-filter-card">
+        <div class="filter-field">
+          <label for="rank-activity-filter">Activity</label>
+          <select id="rank-activity-filter" class="select-filter">
+            <option value="all">All activities</option>
+            <option value="Clean-up report">Clean-up report</option>
+            <option value="Community outreach report">Community outreach report</option>
+            <option value="Council meeting summary">Council meeting summary</option>
+            <option value="Facility inspection">Facility inspection</option>
+            <option value="Waste collection report">Waste collection report</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="rank-type-filter">Event Type</label>
+          <select id="rank-type-filter" class="select-filter">
+                    <option value="all">All Event Types</option>
+                    <option value="MONTHLY">Monthly</option>
+                    <option value="WEEKLY">Weekly</option>
+                    <option value="YEARLY">Yearly</option>
+                    <option value="NORMAL">Normal</option>
+                  </select>
+        </div>
+
+        <div class="filter-field">
+          <label>Reporting Period (From – To)</label>
+          <div class="rank-date-range">
+            <div class="rank-date-item">
+              <span class="rank-date-prefix">From</span>
+              <input type="date" id="rank-date-from" class="select-filter rank-date-input" aria-label="Reporting period from date" />
+            </div>
+            <div class="rank-date-item">
+              <span class="rank-date-prefix">To</span>
+              <input type="date" id="rank-date-to" class="select-filter rank-date-input" aria-label="Reporting period to date" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scoring Formula Legend -->
+      <div class="scoring-legend">
+        On time: 1 point · Late: 0.5 point · No submission after cut-off: 0 points.
+      </div>
+
+      <!-- Rankings Leaderboard Table Card -->
+      <section class="card">
+        <div class="sa-table-hint" aria-hidden="true">Swipe or scroll horizontally to view all columns.</div>
+        <div class="sa-table-scroll" role="region" aria-label="rankings table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Barangay</th>
+                <th>On Time</th>
+                <th>Late</th>
+                <th>No Submission</th>
+                <th>Points Earned</th>
+                <th>Possible Points</th>
+                <th>Compliance</th>
+              </tr>
+            </thead>
+            <tbody id="rankings-tbody">
+              <!-- Filled by the page script -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination-bar">
+          <div id="rankings-showing-text"></div>
+          <div class="pagination-controls" id="rankings-pagination"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <script src="../assets/js/layout.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/core.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/pages/super-admin.js?v=recurrence-nav-3"></script>
+  <script src="../assets/chatbot/loader.js?v=chat-ui-3" defer></script>
+</body>
+</html>

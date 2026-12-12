@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUBAYBAY – Captain Barangay Roster</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=recurrence-nav-3" />
+  <link rel="stylesheet" href="../assets/css/captain.css?v=recurrence-nav-3" />
+  <link rel="stylesheet" href="../assets/css/barangay-responsive.css?v=recurrence-nav-3" />
+</head>
+<body data-role="captain" data-tab="roster">
+  <div class="app-layout" id="app-shell">
+    <!-- Sidebar injected by layout.js -->
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <h1>Barangay Roster</h1>
+          <p class="subtitle">View barangay and Sangguniang Kabataan officials for your barangay.</p>
+        </div>
+        <div class="header-actions">
+          <span class="header-date" id="current-date-label"><span class="live-date"></span></span>
+          <button type="button" class="icon-btn" id="cap-notif-btn" aria-label="Notifications">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Search & Position Filter Bar -->
+      <section class="cap-card cap-filter-bar">
+        <div class="cap-search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            id="cap-roster-search"
+            placeholder="Search official"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="cap-filter-selects">
+          <label for="cap-roster-term-filter" class="cap-inline-label">Term Range</label>
+          <select id="cap-roster-term-filter" class="cap-select" aria-label="Filter by term range"><option value="all">All Terms</option></select>
+
+          <select id="cap-roster-pos-filter" class="cap-select" aria-label="Filter by position"><option value="all">All positions</option></select>
+        </div>
+      </section>
+
+      <!-- Roster Table Card -->
+      <section class="cap-card cap-table-card">
+        <div class="staff-table-hint" aria-hidden="true">Swipe or scroll horizontally to view all columns.</div>
+        <div class="cap-table-wrap" role="region" aria-label="Report table" tabindex="0">
+          <table class="cap-table" id="cap-roster-table">
+            <thead>
+              <tr>
+                <th>Official</th>
+                <th>Position</th>
+                <th>Committee Type</th>
+                <th class="text-center">Rank</th>
+                <th class="text-right">Term Range</th>
+              </tr>
+            </thead>
+            <tbody id="cap-roster-tbody">
+              <!-- Filled by the page script -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cap-table-footer">
+          <span class="cap-pagination-info" id="cap-roster-count-info"></span>
+          <div class="cap-pagination-controls" id="cap-roster-pagination"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="modal-backdrop staff-photo-backdrop" id="staff-photo-modal" hidden>
+    <div class="modal-box staff-photo-dialog" role="dialog" aria-modal="true" aria-labelledby="staff-photo-name">
+      <div class="modal-header staff-photo-header"><h3>Official Profile</h3><button type="button" class="modal-close-btn" id="staff-photo-close" aria-label="Close portrait">&times;</button></div>
+      <img id="staff-photo-full" alt="Official portrait" />
+      <h2 id="staff-photo-name"></h2>
+      <p id="staff-photo-position"></p>
+    </div>
+  </div>
+  <script src="../assets/js/layout.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/core.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/pages/captain.js?v=recurrence-nav-3"></script>
+  <script src="../assets/chatbot/loader.js?v=chat-ui-3" defer></script>
+</body>
+</html>

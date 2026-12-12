@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUBAYBAY — Captain Dashboard</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=recurrence-nav-3" />
+  <link rel="stylesheet" href="../assets/css/captain.css?v=recurrence-nav-3" />
+  <link rel="stylesheet" href="../assets/css/barangay-responsive.css?v=recurrence-nav-3" />
+</head>
+<body data-role="captain" data-tab="dashboard">
+  <div class="app-layout" id="app-shell">
+    <!-- Sidebar injected by layout.js -->
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p class="subtitle">Review reports for approval and track their progress through DILG review.</p>
+        </div>
+        <div class="header-meta" style="display:flex;align-items:center;gap:14px;">
+          <span><span class="live-date"></span></span>
+          <span title="Notifications" style="font-size:16px;cursor:pointer;">🔔</span>
+        </div>
+      </header>
+
+      <!-- 3 KPI Cards -->
+      <section class="cap-kpi-grid">
+        <div class="cap-kpi-card">
+          <div class="cap-kpi-label">Awaiting My Approval</div>
+          <div class="cap-kpi-num crimson" id="cap-kpi-awaiting">0</div>
+        </div>
+        <div class="cap-kpi-card">
+          <div class="cap-kpi-label">Pending DILG Review</div>
+          <div class="cap-kpi-num navy" id="cap-kpi-pending-dilg">0</div>
+        </div>
+        <div class="cap-kpi-card">
+          <div class="cap-kpi-label">Confirmed by DILG</div>
+          <div class="cap-kpi-num navy" id="cap-kpi-confirmed">0</div>
+        </div>
+      </section>
+
+      <!-- Card 1: Reports Awaiting Approval -->
+      <section class="cap-card">
+        <div class="cap-card-header">
+          <h2 class="cap-card-title">Reports Awaiting Approval</h2>
+          <a href="approvals.html" class="cap-view-link">View all approvals</a>
+        </div>
+        <div class="staff-table-hint" aria-hidden="true">Swipe or scroll horizontally to view all columns.</div>
+        <div class="cap-table-wrap" role="region" aria-label="Report table" tabindex="0">
+          <table class="cap-table">
+            <thead>
+              <tr>
+                <th>Activity</th>
+                <th>Reporting Period</th>
+                <th>Deadline</th>
+                <th>Sent for Approval</th>
+                <th style="text-align:right;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="cap-dashboard-awaiting-tbody">
+              <!-- Filled by the page script -->
+            </tbody>
+          </table>
+        </div>
+        <div class="cap-table-footer">
+          <span class="cap-pagination-info" id="cap-dash-awaiting-count-info"></span>
+          <div class="cap-pagination-controls" id="cap-dash-awaiting-pagination"></div>
+        </div>
+      </section>
+
+      <!-- Card 2: Recent Report Activity -->
+      <section class="cap-card">
+        <div class="cap-card-header">
+          <h2 class="cap-card-title">Recent Report Activity</h2>
+          <a href="tracking.html" class="cap-view-link">View report tracking</a>
+        </div>
+        <div class="staff-table-hint" aria-hidden="true">Swipe or scroll horizontally to view all columns.</div>
+        <div class="cap-table-wrap" role="region" aria-label="Report table" tabindex="0">
+          <table class="cap-table">
+            <thead>
+              <tr>
+                <th>Activity</th>
+                <th>Reporting Period</th>
+                <th>Latest Status</th>
+                <th style="text-align:right;">Last Updated</th>
+              </tr>
+            </thead>
+            <tbody id="cap-dashboard-activity-tbody">
+              <!-- Filled by the page script -->
+            </tbody>
+          </table>
+        </div>
+        <div class="cap-table-footer">
+          <span class="cap-pagination-info" id="cap-dash-activity-count-info"></span>
+          <div class="cap-pagination-controls" id="cap-dash-activity-pagination"></div>
+        </div>
+      </section>
+
+      <!-- Card 3: Latest Updates -->
+      <section class="cap-card">
+        <div class="cap-card-header">
+          <h2 class="cap-card-title">Latest Updates</h2>
+          <a href="updates.html" class="cap-view-link">View all updates</a>
+        </div>
+        <div class="cap-updates-feed" id="cap-dashboard-updates-list">
+          <!-- Filled by the page script -->
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../assets/js/layout.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/core.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/pages/captain.js?v=recurrence-nav-3"></script>
+  <script src="../assets/chatbot/loader.js?v=chat-ui-3" defer></script>
+</body>
+</html>

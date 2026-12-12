@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUBAYBAY — Submissions</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=recurrence-nav-3" />
+  <link rel="stylesheet" href="../assets/css/super-admin.css?v=recurrence-nav-3" />
+</head>
+<body data-role="super-admin" data-tab="submissions">
+
+  <div id="app-shell" class="app-layout">
+    <main class="main-content">
+
+      <!-- Page Header -->
+      <header class="page-header">
+        <div>
+          <h1>Submissions</h1>
+          <p class="subtitle">Review and validate reports submitted by the barangays.</p>
+        </div>
+        <div class="header-meta"><span class="live-date"></span> 🔔</div>
+      </header>
+
+      <!-- Search & Filter Toolbar Card -->
+      <section class="filter-toolbar">
+        <div class="search-input-wrap">
+          <span>🔍</span>
+          <input type="text" id="sub-search-input" class="search-input" placeholder="Search by barangay, activity, or attachment..." />
+        </div>
+
+        <select id="sub-status-filter" class="select-filter">
+          <option value="all">Status: All</option>
+          <option value="pending">Status: Pending</option>
+          <option value="confirmed">Status: Confirmed</option>
+          <option value="denied">Status: Denied</option>
+        </select>
+
+        <select id="sub-brgy-filter" class="select-filter"><option value="all">Barangay: All</option></select>
+
+        <button type="button" class="btn-icon-square" id="btn-reset-submissions" title="Reset filters">↻</button>
+      </section>
+
+      <!-- Submissions Table Card -->
+      <section class="card">
+        <div class="sa-table-hint" aria-hidden="true">Swipe or scroll horizontally to view all columns.</div>
+        <div class="sa-table-scroll" role="region" aria-label="submissions table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Barangay</th>
+                <th>Activity</th>
+                <th>Period</th>
+                <th>Date Submitted</th>
+                <th>Attachment</th>
+                <th>Status</th>
+                <th>Remarks / Reason</th>
+                <th style="text-align:right;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="submissions-tbody">
+              <!-- Filled by the page script -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination-bar">
+          <div id="sub-showing-text"></div>
+          <div class="pagination-controls"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MLGOO Review & Validation Modal (Backend-Ready Form) -->
+  <div class="modal-backdrop" id="submission-review-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="rev-modal-title" style="font-size:16px;font-weight:700;">Review Submission</h3>
+          <p style="font-size:12px;color:#64748B;margin-top:2px;">Validate barangay report and confirm or deny compliance</p>
+        </div>
+        <button type="button" class="btn-kebab" id="btn-close-review-modal">✕</button>
+      </div>
+
+      <div class="review-meta-box">
+        <div><span style="color:#64748B;">Barangay:</span> <strong id="rev-brgy">—</strong></div>
+        <div><span style="color:#64748B;">Reporting Period:</span> <strong id="rev-period">—</strong></div>
+        <div><span style="color:#64748B;">Submitted At:</span> <strong id="rev-submitted">—</strong></div>
+        <div><span style="color:#64748B;">Eligible Points:</span> <strong id="rev-points" style="color:#D31B33;">1.0 pt</strong></div>
+      </div>
+
+      <div class="attachment-card">
+        <div>
+          <div style="font-size:13px;font-weight:700;" id="rev-file-name">document.pdf</div>
+          <div style="font-size:11px;color:#64748B;">Submitted Barangay Attachment</div>
+        </div>
+        <a id="rev-file-link" class="btn-outline-sm" href="#" target="_blank" rel="noopener" style="text-decoration:none;">View File ↗</a>
+      </div>
+
+      <form id="submission-decision-form">
+        <input type="hidden" id="rev-submission-id" name="submission_id" />
+
+        <div class="form-group">
+          <label for="rev-remarks">Remarks / Reason (Required when denying)</label>
+          <textarea id="rev-remarks" name="admin_remarks" class="form-control" rows="2" placeholder="e.g., Complete and signed. / Missing Punong Barangay signature."></textarea>
+        </div>
+
+        <div class="modal-footer" style="justify-content:space-between;">
+          <button type="button" class="btn-outline-sm" id="btn-cancel-review-modal">Cancel</button>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn-rose" id="btn-deny-submission">✕ Deny</button>
+            <button type="button" class="btn-confirm-green" id="btn-confirm-submission">✓ Confirm</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="../assets/js/layout.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/core.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/pages/super-admin.js?v=recurrence-nav-3"></script>
+  <script src="../assets/chatbot/loader.js?v=chat-ui-3" defer></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUBAYBAY — Updates</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=recurrence-nav-3" />
+  <link rel="stylesheet" href="../assets/css/super-admin.css?v=recurrence-nav-3" />
+</head>
+<body data-role="super-admin" data-tab="updates">
+
+  <div id="app-shell" class="app-layout">
+    <main class="main-content">
+
+      <!-- Page Header -->
+      <header class="page-header">
+        <div>
+          <h1>Updates</h1>
+          <p class="subtitle">Create and manage announcements for barangays and public viewers.</p>
+        </div>
+        <div class="header-meta"><span class="live-date"></span> 🔔</div>
+      </header>
+
+      <!-- Search Bar + New Announcement CTA -->
+      <section class="updates-top-bar">
+        <div class="filter-toolbar">
+          <div class="search-input-wrap">
+
+            <input type="text" id="ann-search-input" class="search-input" placeholder="Search announcements..." />
+          </div>
+
+          <select id="ann-status-filter" class="select-filter">
+            <option value="all">Status: All</option>
+            <option value="published">Status: Published</option>
+            <option value="draft">Status: Draft</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn-crimson" id="btn-open-new-ann">
+          <span>+</span> New Announcement
+        </button>
+      </section>
+
+      <!-- Announcements Table Card -->
+      <section class="card">
+        <div class="sa-table-hint" aria-hidden="true">Swipe or scroll horizontally to view all columns.</div>
+        <div class="sa-table-scroll" role="region" aria-label="updates table" tabindex="0">
+          <table class="updates-table">
+            <thead>
+              <tr>
+                <th>Announcement</th>
+                <th>Audience</th>
+                <th>Status</th>
+                <th>Published On</th>
+                <th style="text-align:right;width:176px;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="updates-tbody">
+              <!-- Filled by the page script -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination-bar">
+          <div id="updates-showing-text"></div>
+          <div class="pagination-controls"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- New / Edit Announcement Modal (Backend-Ready Form) -->
+  <div class="modal-backdrop" id="announcement-modal">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <h3 id="ann-modal-title" style="font-size:17px;font-weight:700;">New Announcement</h3>
+        <button type="button" class="btn-kebab" id="btn-close-ann-modal">✕</button>
+      </div>
+
+      <form id="announcement-form">
+        <input type="hidden" id="ann-id" name="announcement_id" />
+
+        <div class="form-group">
+          <label for="ann-title">ANNOUNCEMENT TITLE <span class="req-star">*</span></label>
+          <input type="text" id="ann-title" name="title" class="form-control" placeholder="Enter announcement title" required />
+        </div>
+
+        <div class="form-group">
+          <label for="ann-message">MESSAGE <span class="req-star">*</span></label>
+          <textarea id="ann-message" name="body" class="form-control" rows="3" placeholder="Write your announcement message..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>AUDIENCE <span class="req-star">*</span></label>
+          <div class="checkbox-row">
+            <label class="check-label">
+              <input type="checkbox" id="aud-barangay" checked /> Barangay accounts
+            </label>
+            <label class="check-label">
+              <input type="checkbox" id="aud-public" /> Public viewers
+            </label>
+          </div>
+        </div>
+
+        <!-- Barangay Recipients Selector -->
+        <div class="form-group" id="recipients-section">
+          <label>BARANGAY RECIPIENTS</label>
+          <div class="checkbox-row">
+            <label class="check-label">
+              <input type="radio" name="recipient_scope" value="all" id="scope-all" /> All <span id="all-brgy-count"></span> barangays
+            </label>
+            <label class="check-label">
+              <input type="radio" name="recipient_scope" value="specific" id="scope-specific" checked /> Specific barangays
+            </label>
+          </div>
+
+          <div class="recipient-box" id="specific-brgy-box">
+            <div class="search-input-wrap">
+              <input type="text" id="brgy-recipient-search" class="search-input" placeholder="Search barangays..." style="background:#FFFFFF;" />
+            </div>
+
+            <div class="recipient-checklist" id="brgy-recipient-list">
+              <!-- Populated with all 15 Talisay barangays -->
+            </div>
+
+            <div class="recipient-count-note" id="selected-brgy-count"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>ATTACHMENT (OPTIONAL)</label>
+          <div class="file-upload-row">
+            <label for="ann-file-input" class="btn-file-pick">Choose file</label>
+            <input type="file" id="ann-file-input" style="display:none;" />
+            <span id="ann-file-label" style="font-size:12px;color:#64748B;">No file chosen</span>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-outline-sm" id="btn-cancel-ann-modal">Cancel</button>
+          <button type="button" class="btn-outline-sm" id="btn-save-draft">Save Draft</button>
+          <button type="submit" class="btn-crimson" style="height:36px;">Publish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="../assets/js/layout.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/core.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/pages/super-admin.js?v=recurrence-nav-3"></script>
+  <script src="../assets/chatbot/loader.js?v=chat-ui-3" defer></script>
+</body>
+</html>

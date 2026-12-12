@@ -1,0 +1,1294 @@
+/* =========================================================
+   BARANGAY CAPTAIN PORTAL STYLES (captain.css)
+   Theme: Deep Navy (#0B1324), Crimson (#D31B33), Clean White
+   ========================================================= */
+
+
+   
+
+.cap-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.cap-kpi-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 20px 24px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.cap-kpi-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #64748B;
+  margin-bottom: 10px;
+}
+
+.cap-kpi-num {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.cap-kpi-num.crimson {
+  color: #D31B33;
+}
+
+.cap-kpi-num.navy {
+  color: #0F172A;
+}
+
+.cap-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.cap-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.cap-card-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.cap-view-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: #D31B33;
+  text-decoration: none;
+}
+
+.cap-view-link:hover {
+  text-decoration: underline;
+}
+
+.cap-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.cap-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cap-table thead th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748B;
+  padding: 10px 12px;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.cap-table tbody td {
+  padding: 14px 12px;
+  font-size: 13.5px;
+  color: #1E293B;
+  border-bottom: 1px solid #F1F5F9;
+  vertical-align: middle;
+}
+
+.cap-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.cap-btn-review {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 7px;
+  background: #D31B33;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.cap-btn-review:hover {
+  background: #B81429;
+}
+
+/* Status Pills */
+.cap-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cap-pill-amber {
+  background: #FEF3C7;
+  color: #B45309;
+}
+
+.cap-pill-blue {
+  background: #DBEAFE;
+  color: #1D4ED8;
+}
+
+.cap-pill-gray {
+  background: #F1F5F9;
+  color: #475569;
+}
+
+.cap-pill-green {
+  background: #DCFCE7;
+  color: #15803D;
+}
+
+.cap-pill-red {
+  background: #FEE2E2;
+  color: #B91C1C;
+}
+
+/* Latest Updates Feed */
+.cap-updates-feed {
+  display: flex;
+  flex-direction: column;
+}
+
+.cap-update-item {
+  padding: 14px 0;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.cap-update-item:first-child {
+  padding-top: 4px;
+}
+
+.cap-update-item:last-child {
+  border-bottom: none;
+  padding-bottom: 2px;
+}
+
+.cap-update-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.cap-scope-all {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #DBEAFE;
+  color: #1D4ED8;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.cap-scope-brgy {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #FFEDD5;
+  color: #C2410C;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.cap-update-date {
+  font-size: 12px;
+  color: #64748B;
+}
+
+.cap-update-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 3px;
+}
+
+.cap-update-body {
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.45;
+}
+
+
+
+/* =========================================================
+   Captain Requirements & Shared Table Controls
+   ========================================================= */
+.cap-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.cap-search-box {
+  flex: 1 1 320px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: #64748b;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cap-search-box:focus-within {
+  border-color: #0b1324;
+  box-shadow: 0 0 0 3px rgba(11, 19, 36, 0.08);
+}
+
+.cap-search-box input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 0.9rem;
+  color: #0f172a;
+  background: transparent;
+}
+
+.cap-filter-selects {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cap-select {
+  appearance: auto;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #1e293b;
+  cursor: pointer;
+  min-width: 155px;
+}
+
+.cap-select:focus {
+  outline: none;
+  border-color: #0b1324;
+}
+
+.cap-table-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.cap-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.cap-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.cap-table thead th {
+  padding: 16px 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #64748b;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.cap-table tbody td {
+  padding: 18px 20px;
+  font-size: 0.88rem;
+  color: #334155;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.cap-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.cap-activity-title {
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.35;
+}
+
+.cap-date-stack {
+  line-height: 1.35;
+  color: #334155;
+  white-space: nowrap;
+}
+
+.text-right {
+  text-align: right;
+}
+
+/* Status Pills */
+.cap-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cap-pill--due-soon {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.cap-pill--open {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.cap-pill--submitted {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+/* Outline Action Button */
+.cap-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cap-btn-outline:hover {
+  background: #0b1324;
+  border-color: #0b1324;
+  color: #ffffff;
+}
+
+/* Table Footer & Pagination */
+.cap-table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cap-pagination-info {
+  font-size: 0.84rem;
+  color: #64748b;
+}
+
+.cap-pagination-info strong {
+  color: #0f172a;
+}
+
+.cap-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cap-page-btn {
+  padding: 7px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #64748b;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.cap-page-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.cap-page-btn:not(:disabled):hover {
+  border-color: #0b1324;
+  color: #0b1324;
+}
+
+.cap-page-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.cap-page-num.active {
+  background: #d31b33;
+  color: #ffffff;
+}
+
+/* Requirement Details Modal */
+.cap-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 19, 36, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.cap-modal-backdrop[hidden] {
+  display: none;
+}
+
+.cap-modal {
+  background: #ffffff;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 540px;
+  box-shadow: 0 20px 45px rgba(11, 19, 36, 0.22);
+  overflow: hidden;
+}
+
+.cap-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 20px 24px;
+  background: #0b1324;
+  color: #ffffff;
+}
+
+.cap-modal-eyebrow {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  margin-bottom: 4px;
+}
+
+.cap-modal-header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.cap-modal-close {
+  background: transparent;
+  border: none;
+  color: #cbd5e1;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cap-modal-body {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cap-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  background: #f8fafc;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.cap-detail-label {
+  display: block;
+  font-size: 0.75rem;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+.cap-detail-item strong {
+  font-size: 0.92rem;
+  color: #0f172a;
+}
+
+.cap-detail-section p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.cap-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 24px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+}
+
+.cap-btn-secondary {
+  padding: 9px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cap-btn-primary {
+  padding: 9px 16px;
+  border-radius: 8px;
+  background: #d31b33;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cap-btn-primary:hover {
+  background: #b0152a;
+}
+
+
+/* =========================================================
+   Captain Report Approvals Page
+   ========================================================= */
+.cap-notif-dot {
+  position: relative;
+}
+
+.cap-notif-dot::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d31b33;
+}
+
+.cap-card-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 16px;
+  gap: 12px;
+}
+
+.cap-card-topbar h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.cap-pending-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cap-btn-crimson {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #d31b33;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.cap-btn-crimson:hover {
+  background: #b0152a;
+}
+
+.cap-modal--wide {
+  max-width: 600px;
+}
+
+.cap-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: #0f172a;
+  resize: vertical;
+}
+
+.cap-textarea:focus {
+  outline: none;
+  border-color: #0b1324;
+  box-shadow: 0 0 0 3px rgba(11, 19, 36, 0.08);
+}
+
+.cap-field-error {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #b91c1c;
+}
+
+.cap-modal-footer--split {
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.cap-modal-action-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cap-btn-return {
+  padding: 9px 16px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cap-btn-return:hover {
+  background: #fee2e2;
+}
+
+.cap-btn-approve {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #0b1324;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cap-btn-approve:hover {
+  background: #1e293b;
+}
+
+.cap-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #0b1324;
+  color: #ffffff;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  box-shadow: 0 10px 25px rgba(11, 19, 36, 0.25);
+  z-index: 1100;
+}
+
+.cap-toast[hidden] {
+  display: none;
+}
+
+
+/* =========================================================
+   Captain Report Tracking Page
+   ========================================================= */
+.cap-inline-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.cap-period-stack {
+  line-height: 1.35;
+  color: #334155;
+  white-space: nowrap;
+}
+
+/* Tracking Status Pills */
+.cap-pill--returned {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.cap-pill--approved-ready {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border-radius: 14px;
+  line-height: 1.3;
+  white-space: normal;
+  max-width: 190px;
+  padding: 5px 14px;
+}
+
+.cap-pill--pending-dilg {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.cap-pill--confirmed-dilg {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.cap-pill--denied-dilg {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* View Timeline Button */
+.cap-btn-timeline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cap-btn-timeline svg {
+  flex-shrink: 0;
+  color: #475569;
+}
+
+.cap-btn-timeline:hover {
+  background: #0b1324;
+  border-color: #0b1324;
+  color: #ffffff;
+}
+
+.cap-btn-timeline:hover svg {
+  color: #ffffff;
+}
+
+/* Timeline Modal Steps */
+.cap-timeline-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.cap-timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-left: 8px;
+}
+
+.cap-timeline-step {
+  position: relative;
+  padding-left: 22px;
+  border-left: 2px solid #e2e8f0;
+  padding-bottom: 4px;
+}
+
+.cap-timeline-step:last-child {
+  border-left-color: transparent;
+}
+
+.cap-timeline-step::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #0b1324;
+}
+
+.cap-timeline-step.is-alert::before {
+  background: #d31b33;
+}
+
+.cap-timeline-step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.cap-timeline-step-head strong {
+  font-size: 0.88rem;
+  color: #0f172a;
+}
+
+.cap-timeline-step-head span {
+  font-size: 0.76rem;
+  color: #64748b;
+}
+
+.cap-timeline-step p {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  color: #475569;
+}
+
+
+
+/* =========================================================
+   Captain Compliance Page
+   ========================================================= */
+.cap-comp-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.cap-comp-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cap-comp-filter-group--wide {
+  flex: 1 1 280px;
+}
+
+.cap-select--full {
+  width: 100%;
+  min-width: 210px;
+}
+
+.cap-muted-tag {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.cap-score-num {
+  font-weight: 600;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+
+.cap-scoring-note {
+  padding: 16px 24px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+.cap-scoring-note strong {
+  color: #475569;
+}
+
+
+
+/* =========================================================
+   Captain Barangay Roster Page
+   ========================================================= */
+.cap-term-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+  font-size: 0.85rem;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.cap-term-badge strong {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.cap-official-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cap-avatar-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.cap-avatar--crimson {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.cap-avatar--navy {
+  background: #e0e7ff;
+  color: #1e3a8a;
+}
+
+.cap-avatar--slate {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* =========================================================
+   Captain Updates Page
+   ========================================================= */
+.cap-updates-feed-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.cap-update-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 24px;
+  border-bottom: 1px solid #f1f5f9;
+  transition: background 0.15s ease;
+}
+
+.cap-update-row:hover {
+  background: #f8fafc;
+}
+
+.cap-update-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.cap-update-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.cap-audience-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.cap-audience-pill--all {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.cap-audience-pill--brgy {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.cap-update-date {
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.cap-attachment-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.cap-update-title {
+  margin: 0 0 5px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.cap-update-excerpt {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #64748b;
+}
+
+.cap-attachment-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.cap-attachment-box[hidden] {
+  display: none;
+}
+
+.cap-attachment-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.cap-attachment-tag {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #0369a1;
+  background: #e0f2fe;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+@media (max-width: 700px) {
+  .cap-update-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+
+/* =========================================================
+   Captain Account Page
+   ========================================================= */
+.cap-notif-has-dot {
+  position: relative;
+}
+
+.cap-notif-has-dot::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d31b33;
+}
+
+.cap-account-card {
+  max-width: 680px;
+  overflow: hidden;
+}
+
+.cap-account-list {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 24px 20px;
+}
+
+.cap-account-row {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 0;
+}
+
+.cap-account-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.cap-account-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.cap-pill--active-status {
+  background: #dcfce7;
+  color: #15803d;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+}
+
+.cap-account-help {
+  max-width: 680px;
+  margin-top: 20px;
+  padding: 0 4px;
+}
+
+.cap-account-help strong {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.cap-account-help p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #64748b;
+}
+
+@media (max-width: 600px) {
+  .cap-account-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+/* === Revised UI/UX: Captain Account Structured Layout === */
+.sb-account-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
+  gap: 20px;
+  align-items: start;
+  max-width: 1040px;
+}
+
+.cap-account-card {
+  max-width: none !important;
+  width: 100%;
+}
+
+.cap-account-sub {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.cap-account-row {
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.cap-account-row:last-child {
+  border-bottom: none;
+}
+
+.cap-account-help.sb-support-banner {
+  max-width: none !important;
+  margin-top: 0 !important;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #d31b33;
+  border-radius: 14px;
+  padding: 22px 24px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.cap-account-help.sb-support-banner strong {
+  font-size: 0.94rem;
+  margin-bottom: 8px;
+}
+
+.cap-account-help.sb-support-banner p {
+  line-height: 1.6;
+}
+
+@media (max-width: 860px) {
+  .sb-account-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Captain account: structured, read-only information with clearly grouped support. */
+body[data-tab="account"] .sb-account-grid { max-width: 1120px; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+body[data-tab="account"] .cap-account-card { padding: 0; }
+body[data-tab="account"] .cap-account-card .cap-card-topbar { padding: 22px 24px; border-bottom: 1px solid #e2e8f0; }
+body[data-tab="account"] .cap-account-list { padding: 4px 24px 16px; }
+body[data-tab="account"] .cap-account-row { grid-template-columns: minmax(110px, .8fr) minmax(0, 1fr); gap: 12px; padding: 16px 0; }
+body[data-tab="account"] .cap-account-value { overflow-wrap: anywhere; }
+body[data-tab="account"] .cap-account-help { align-self: start; }
+/* Mask only the exterior of the round seals; preserve the image proportions. */
+body[data-role="captain"] .sidebar .brand-logo, body[data-role="captain"] .sa-mobile-bar img[data-barangay-logo] { background: transparent; object-fit: contain; clip-path: circle(50% at 50% 50%); }
+body[data-role="captain"] img[data-barangay-logo][src$="poblacion_logo.jpg"] { clip-path: ellipse(47.4% 46.6% at 50% 48.2%); }
+body[data-role="captain"] img[data-barangay-logo][src$="caawigan_logo.jpg"] { clip-path: ellipse(44.2% 42.5% at 51.9% 49.4%); }
+body[data-role="captain"] img[data-barangay-logo][src$="cahabaan_logo.png"] { clip-path: circle(48% at 50% 50%); }
+body[data-role="captain"] img[data-barangay-logo][src$="calintaan_logo.png"] { clip-path: circle(47% at 50% 50%); }
+body[data-role="captain"] img[data-barangay-logo][src$="delcarmen_logo.png"] { clip-path: circle(49.7% at 50% 50%); }
+@media (max-width: 900px) { body[data-tab="account"] .sb-account-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  body[data-tab="account"] .cap-account-card .cap-card-topbar { padding: 16px; }
+  body[data-tab="account"] .cap-account-list { padding: 4px 16px 12px; }
+  body[data-tab="account"] .cap-account-row { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 12px 0; }
+}

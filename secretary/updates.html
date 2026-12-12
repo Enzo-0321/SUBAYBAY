@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUBAYBAY — Updates</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=recurrence-nav-3" />
+  <link rel="stylesheet" href="../assets/css/secretary.css?v=recurrence-nav-3" />
+  <link rel="stylesheet" href="../assets/css/barangay-responsive.css?v=recurrence-nav-3" />
+</head>
+<body data-role="secretary" data-tab="updates">
+  <div class="app-layout" id="app-shell">
+    <!-- Sidebar injected by layout.js -->
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <h1>Updates</h1>
+          <p class="subtitle">Read DILG announcements and reminders for your barangay.</p>
+        </div>
+        <div class="header-meta" style="display:flex;align-items:center;gap:14px;">
+          <span><span class="live-date"></span></span>
+          <span title="Notifications" style="font-size:16px;cursor:pointer;">🔔</span>
+        </div>
+      </header>
+
+      <!-- Barangay Context Label -->
+      <div class="sec-brgy-banner">
+        Barangay: <strong data-bind="barangay"></strong>
+      </div>
+
+      <!-- Filter Bar -->
+      <section class="sec-filter-card">
+        <div class="sec-updates-filter-grid">
+          <div class="sec-filter-field">
+            <label for="sec-upd-search">Search</label>
+            <input type="text" id="sec-upd-search" class="sec-input" placeholder="Search announcements..." />
+          </div>
+
+          <div class="sec-filter-field">
+            <label for="sec-upd-audience-filter">Audience</label>
+            <select id="sec-upd-audience-filter" class="sec-select">
+              <option value="all">All announcements</option>
+              <option value="All Barangays">All Barangays</option>
+              <option value="Binanuaan">Binanuaan</option>
+            </select>
+          </div>
+
+          <div class="sec-filter-field">
+            <label for="sec-upd-sort-filter">Sort by</label>
+            <select id="sec-upd-sort-filter" class="sec-select">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Announcements List Card -->
+      <section class="sec-table-card">
+        <div class="sec-updates-list" id="sec-updates-list">
+          <!-- Filled by the page script -->
+        </div>
+
+        <div class="sec-table-footer">
+          <div class="sec-showing-text" id="sec-upd-showing-text"></div>
+          <div class="sec-pagination"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Read More Announcement Modal -->
+  <div class="modal-backdrop" id="sec-update-modal">
+    <div class="modal-box" style="max-width:540px;">
+      <div class="modal-header">
+        <h3 id="upd-modal-title">Announcement Details</h3>
+        <button type="button" class="modal-close-btn" id="btn-close-upd-modal">&times;</button>
+      </div>
+      <div style="margin-top:16px;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <span id="upd-modal-audience"></span>
+          <span id="upd-modal-date" style="font-size:12px;color:#64748B;"></span>
+        </div>
+
+        <div id="upd-modal-body" style="font-size:14px;line-height:1.65;color:#1E293B;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:14px 16px;"></div>
+
+        <div id="upd-modal-attachment-wrap" style="margin-top:14px;display:none;">
+          <div style="font-size:12px;font-weight:600;color:#475569;margin-bottom:6px;">Attachment</div>
+          <a href="#" id="upd-modal-attachment-link" class="sec-attachment-chip"></a>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-top:20px;">
+        <button type="button" class="btn-navy" id="btn-close-upd-footer">Close</button>
+      </div>
+    </div>
+  </div>
+  <script src="../assets/js/layout.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/core.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/pages/secretary.js?v=recurrence-nav-3"></script>
+  <script src="../assets/chatbot/loader.js?v=chat-ui-3" defer></script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  color: #15243a;
+  background: #061426;
+  --crimson: #c91538;
+  --muted: #51637b;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background:
+    linear-gradient(180deg, rgba(6, 20, 38, .93), rgba(6, 20, 38, .66) 28%, rgba(6, 20, 38, .70) 72%, #061426),
+    url("../img/talisay.jpg") center center / cover no-repeat,
+    #0d1e33;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  padding: 24px clamp(20px, 5vw, 76px) 14px;
+  width: 100%;
+  color: #f5f8fc;
+}
+
+.brand .brand-logos {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 9px;
+}
+
+.brand img {
+  flex: none;
+  object-fit: contain;
+}
+
+.brand .dilg {
+  object-fit: cover;
+}
+
+.brand .talisay-seal {
+  clip-path: circle(47.5% at 50% 50%);
+}
+
+.brand strong {
+  display: block;
+  font-size: 1.3rem;
+  letter-spacing: .05em;
+}
+
+.brand span {
+  display: block;
+  font-size: .75rem;
+  line-height: 1.4;
+  color: #d1dfef;
+}
+
+.brand span:first-of-type {
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #f5f8fc;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 18px;
+}
+
+.card, dialog {
+  width: min(100%, 380px);
+  padding: 28px 30px;
+  border: 1px solid #dbe4ef;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 18px 60px #050e2352;
+}
+
+.seal {
+  display: block;
+  margin: 0 auto 10px;
+  object-fit: contain;
+}
+
+h1, h2 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+h1 {
+  text-align: center;
+  font-size: 1.55rem;
+}
+
+.intro, .help {
+  color: var(--muted);
+  text-align: center;
+  font-size: .81rem;
+  line-height: 1.5;
+}
+
+.intro {
+  margin: 7px 0 22px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: .85rem;
+  font-weight: 650;
+}
+
+input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #cdd7e5;
+  border-radius: 7px;
+  font: inherit;
+  font-size: .9rem;
+  color: #15243a;
+  background: #f7f9fc;
+}
+
+input::placeholder {
+  color: #62748d;
+}
+
+#username {
+  margin-bottom: 14px;
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 52px;
+}
+
+.visibility {
+  position: absolute;
+  inset: 0 4px 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: #40546f;
+  font-size: .78rem;
+}
+
+.eye {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 9px;
+  border: 1.5px solid currentColor;
+  border-radius: 70%;
+}
+
+.eye::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.visibility[aria-label="Hide password"] .eye::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 1px;
+  transform: rotate(-42deg);
+  background: currentColor;
+  box-shadow: 0 1px #f7f9fc;
+}
+
+.options {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px 10px;
+  margin: 12px 0 15px;
+}
+
+.options .text-button {
+  color: #a80e2c;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+}
+
+.text-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: .78rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.primary, .secondary {
+  display: block;
+  min-height: 44px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: .88rem;
+  font-weight: 650;
+}
+
+.primary {
+  background: var(--crimson);
+  color: #fff;
+}
+
+.primary:hover {
+  background: #a70e2c;
+}
+
+.secondary {
+  background: #f4f7fb;
+  border-color: #d5dfea;
+  color: #15243a;
+}
+
+.secondary:hover {
+  background: #e8eef6;
+}
+
+:focus-visible {
+  outline: 3px solid #387bc4;
+  outline-offset: 3px;
+}
+
+.status {
+  margin: 10px 0 0;
+  color: #334b68;
+  font-size: .82rem;
+  line-height: 1.5;
+}
+
+.status[data-state="error"] {
+  color: #a80e2c;
+}
+
+.status[data-state="success"] {
+  color: #17633a;
+}
+
+.status:empty {
+  display: none;
+}
+
+.help {
+  margin: 12px 0;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+  color: var(--muted);
+  font-size: .75rem;
+}
+
+.divider::before, .divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #dce5ef;
+}
+
+footer {
+  padding: 24px 18px 32px;
+  text-align: center;
+  color: #d1dfef;
+  font-size: .76rem;
+}
+
+footer p {
+  margin: 0 0 8px;
+}
+
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+dialog {
+  width: min(calc(100% - 32px), 404px);
+  color: #15243a;
+}
+
+dialog::backdrop {
+  background: #061426b8;
+}
+
+dialog p {
+  line-height: 1.5;
+  font-size: .9rem;
+}
+
+.close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  border: 0;
+  background: transparent;
+  min-width: 36px;
+  min-height: 36px;
+  font-size: 1.3rem;
+}
+
+@media (max-width: 620px) {
+  body {
+    background-position: center, 57% center;
+  }
+  .brand {
+    padding: 18px 20px 10px;
+    gap: 12px;
+  }
+  .brand img {
+    width: 34px;
+    height: 34px;
+  }
+  .brand .bagong-pilipinas {
+    width: 40px;
+  }
+  .brand .brand-logos {
+    gap: 5px;
+  }
+  .brand span {
+    font-size: .69rem;
+  }
+  main {
+    padding: 20px 16px;
+  }
+  .card, dialog {
+    padding: 22px 20px;
+  }
+  .seal {
+    width: 60px;
+    height: 60px;
+  }
+}

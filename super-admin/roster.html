@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUBAYBAY — Barangay Roster</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=recurrence-nav-3" />
+  <link rel="stylesheet" href="../assets/css/super-admin.css?v=recurrence-nav-3" />
+</head>
+<body data-role="super-admin" data-tab="roster">
+
+  <div id="app-shell" class="app-layout">
+    <main class="main-content">
+
+      <!-- Page Header -->
+      <header class="page-header">
+        <div>
+          <h1>Barangay Roster</h1>
+          <p class="subtitle">View barangay and SK officials by barangay, term, and position.</p>
+        </div>
+        <div class="header-meta"><span class="live-date"></span> 🔔</div>
+      </header>
+
+      <!-- 4-Column Dropdown Filter Card -->
+      <section class="roster-filter-card">
+        <div class="filter-field">
+          <label for="roster-brgy-filter">Barangay</label>
+          <select id="roster-brgy-filter" class="select-filter">
+            <option value="all">All barangays</option>
+            <option value="Binanuaan">Binanuaan</option>
+            <option value="Caawigan">Caawigan</option>
+            <option value="Cahabaan">Cahabaan</option>
+            <option value="Calintaan">Calintaan</option>
+            <option value="Del Carmen">Del Carmen</option>
+            <option value="Gabon">Gabon</option>
+            <option value="Itomang">Itomang</option>
+            <option value="Poblacion">Poblacion</option>
+            <option value="San Isidro">San Isidro</option>
+            <option value="San Jose">San Jose</option>
+            <option value="San Nicolas">San Nicolas</option>
+            <option value="Santa Cruz">Santa Cruz</option>
+            <option value="Santa Elena">Santa Elena</option>
+            <option value="Santo Niño">Santo Niño</option>
+            <option value="Talisay Proper">Talisay Proper</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="roster-term-filter">Term Range</label>
+          <select id="roster-term-filter" class="select-filter">
+            <option value="all">All terms</option>
+            <option value="2023–2026" selected>2023–2026</option>
+            <option value="2018–2023">2018–2023</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="roster-pos-filter">Position</label>
+          <select id="roster-pos-filter" class="select-filter">
+            <option value="all">All positions</option>
+            <option value="Barangay Captain">Barangay Captain</option>
+            <option value="Barangay Kagawad">Barangay Kagawad</option>
+            <option value="Barangay Secretary">Barangay Secretary</option>
+            <option value="Barangay Treasurer">Barangay Treasurer</option>
+            <option value="SK Chairperson">SK Chairperson</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="roster-sort-filter">Sort By</label>
+          <select id="roster-sort-filter" class="select-filter">
+            <option value="default">Barangay A–Z</option>
+            <option value="name-asc">Official Name A–Z</option>
+            <option value="rank-asc">Kagawad Rank (1–7)</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Officials Table Card -->
+      <section class="card">
+        <div class="sa-table-hint" aria-hidden="true">Swipe or scroll horizontally to view all columns.</div>
+        <div class="sa-table-scroll" role="region" aria-label="roster table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Official</th>
+                <th>Barangay</th>
+                <th>Position</th>
+                <th>Committee Type</th>
+                <th>Rank</th>
+                <th>Term Range</th>
+              </tr>
+            </thead>
+            <tbody id="roster-tbody">
+              <!-- Filled by the page script -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination-bar">
+          <div id="roster-showing-text"></div>
+          <div class="pagination-controls" id="roster-pagination"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <div class="modal-backdrop" id="roster-photo-modal">
+    <div class="modal-card roster-photo-card" role="dialog" aria-modal="true" aria-labelledby="roster-photo-name">
+      <div class="modal-header"><h3>Official Profile</h3><button type="button" class="btn-kebab" id="btn-close-roster-photo" aria-label="Close profile">&times;</button></div>
+      <img id="roster-photo-full" class="roster-photo-full" alt="Official portrait" />
+      <h2 id="roster-photo-name"></h2>
+      <p id="roster-photo-position" class="card-sub"></p>
+    </div>
+  </div>
+  <script src="../assets/js/layout.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/core.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/pages/super-admin.js?v=recurrence-nav-3"></script>
+  <script src="../assets/chatbot/loader.js?v=chat-ui-3" defer></script>
+</body>
+</html>

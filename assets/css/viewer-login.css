@@ -1,0 +1,373 @@
+@scope (.login-screen) {
+  :scope[open] {
+    display: flex;
+  }
+
+  :scope {
+    color-scheme: light;
+    font-family: Inter, "Segoe UI", system-ui, sans-serif;
+    color: #15243a;
+    --crimson: #c91538;
+    --muted: #51637b;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    overflow: auto;
+    line-height: 1.5;
+    flex-direction: column;
+    background:
+      linear-gradient(180deg, rgba(6, 20, 38, .93), rgba(6, 20, 38, .66) 28%, rgba(6, 20, 38, .70) 72%, #061426),
+      url("../img/talisay.jpg") center center / cover no-repeat,
+      #0d1e33;
+  }
+
+  .login-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 20px clamp(20px, 5vw, 96px) 12px;
+    width: 100%;
+    color: #f5f8fc;
+  }
+
+  .login-brand .brand-logos {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .login-brand img {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+  }
+
+  .login-brand .dilg {
+    object-fit: cover;
+  }
+
+  .login-brand .talisay-seal {
+    clip-path: circle(47.5% at 50% 50%);
+  }
+
+  .login-brand .bagong-pilipinas {
+    width: 55px;
+  }
+
+  .login-brand strong {
+    display: block;
+    font-size: 1.2rem;
+    letter-spacing: .05em;
+  }
+
+  .login-brand span {
+    display: block;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: #d1dfef;
+  }
+
+  .login-brand span:first-of-type {
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #f5f8fc;
+  }
+
+  .login-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px 18px;
+  }
+
+  .card, dialog {
+    width: min(100%, 380px);
+    padding: 24px 28px;
+    border: 1px solid #dbe4ef;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 18px 60px #050e2352;
+  }
+
+  .card {
+    position: relative;
+  }
+
+  .login-wordmark {
+    display: block;
+    max-width: 100%;
+    margin: 0 auto 12px;
+    object-fit: contain;
+  }
+
+  h2 {
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  #sign-in-title {
+    color: #15243a;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  .intro, .help {
+    color: var(--muted);
+    text-align: center;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .intro {
+    margin: 7px 0 20px;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.88rem;
+    font-weight: 650;
+  }
+
+  input {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 12px;
+    border: 1px solid #cdd7e5;
+    border-radius: 7px;
+    font: inherit;
+    font-size: 1rem;
+    color: #15243a;
+    background: #f7f9fc;
+  }
+
+  input::placeholder {
+    color: #62748d;
+  }
+
+  #username {
+    margin-bottom: 17px;
+  }
+
+  .password-field {
+    position: relative;
+  }
+
+  .password-field input {
+    padding-right: 52px;
+  }
+
+  .visibility {
+    position: absolute;
+    inset: 0 4px 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    color: #40546f;
+    font-size: 0.94rem;
+  }
+
+  .eye {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 9px;
+    border: 1.5px solid currentColor;
+    border-radius: 70%;
+  }
+
+  .eye::before {
+    content: "";
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .visibility[aria-label="Hide password"] .eye::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 1px;
+    transform: rotate(-42deg);
+    background: currentColor;
+    box-shadow: 0 1px #f7f9fc;
+  }
+
+  .options {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px 10px;
+    margin: 12px 0 0;
+  }
+
+  .options .text-button {
+    color: #a80e2c;
+  }
+
+  button {
+    cursor: pointer;
+    font: inherit;
+  }
+
+  .text-button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 0.94rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .primary {
+    display: block;
+    min-height: 44px;
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 0.95rem;
+    font-weight: 650;
+  }
+
+  .primary {
+    background: var(--crimson);
+    color: #fff;
+  }
+
+  .primary:hover {
+    background: #a70e2c;
+  }
+
+  :focus-visible {
+    outline: 3px solid #387bc4;
+    outline-offset: 3px;
+  }
+
+  .status {
+    margin: 10px 0 0;
+    color: #334b68;
+    font-size: 0.98rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .status[data-state="error"] {
+    color: #b91c1c;
+    font-weight: 600;
+  }
+
+  .status[data-state="success"] {
+    color: #15803d;
+    font-weight: 600;
+  }
+
+  .status:empty {
+    display: none;
+  }
+
+  .help {
+    margin: 15px 0;
+  }
+
+  footer {
+    padding: 24px 18px 32px;
+    text-align: center;
+    color: #d1dfef;
+    font-size: 0.91rem;
+  }
+
+  footer p {
+    margin: 0 0 8px;
+  }
+
+  footer nav {
+    position: static;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  dialog {
+    width: min(calc(100% - 32px), 404px);
+    color: #15243a;
+  }
+
+  dialog::backdrop {
+    background: #061426b8;
+  }
+
+  dialog p {
+    line-height: 1.5;
+    font-size: 1.08rem;
+  }
+
+  .close {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    border: 0;
+    background: transparent;
+    min-width: 36px;
+    min-height: 36px;
+    font-size: 1.3rem;
+  }
+
+  @media (max-width: 620px) {
+    :scope {
+      background-position: center, 57% center;
+    }
+    .login-brand {
+      padding: 18px 20px 10px;
+      gap: 12px;
+    }
+    .login-brand img {
+      width: 34px;
+      height: 34px;
+    }
+    .login-brand .bagong-pilipinas {
+      width: 40px;
+    }
+    .login-brand .brand-logos {
+      gap: 5px;
+    }
+    .login-main {
+      padding: 20px 16px;
+    }
+    .card, dialog {
+      padding: 22px 20px;
+    }
+  }
+}
+
+html:has(.login-screen[open]) {
+  overflow: hidden;
+}

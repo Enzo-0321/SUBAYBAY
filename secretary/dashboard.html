@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUBAYBAY — Barangay Secretary Dashboard</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=recurrence-nav-3" />
+<link rel="stylesheet" href="../assets/css/admin.css?v=ux-revisions" />
+  <link rel="stylesheet" href="../assets/css/barangay-responsive.css?v=recurrence-nav-3" />
+</head>
+<body data-role="secretary" data-tab="dashboard">
+
+  <div id="app-shell" class="app-layout">
+    <main class="main-content">
+
+      <!-- Page Header -->
+      <header class="page-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p class="subtitle">Track reporting requirements and submissions for your barangay.</p>
+        </div>
+        <div class="header-meta"><span class="live-date"></span> 🔔</div>
+      </header>
+
+      <!-- 3 KPI Stat Cards -->
+      <section class="sec-kpi-grid">
+        <div class="sec-kpi-card">
+          <div class="sec-kpi-label">Pending</div>
+          <div class="sec-kpi-value" id="sec-kpi-pending">0</div>
+        </div>
+        <div class="sec-kpi-card">
+          <div class="sec-kpi-label">Submitted</div>
+          <div class="sec-kpi-value" id="sec-kpi-submitted">0</div>
+        </div>
+        <div class="sec-kpi-card">
+          <div class="sec-kpi-label">Overdue</div>
+          <div class="sec-kpi-value overdue-num" id="sec-kpi-overdue">0</div>
+        </div>
+      </section>
+
+      <!-- Requirements to Submit Card -->
+      <section class="card" style="margin-bottom: 22px;">
+        <div class="card-header-row">
+          <div class="card-title">Requirements to Submit</div>
+          <div class="card-header-right">
+            <span class="muted-hint">Sorted by nearest deadline</span>
+            <a href="requirements.html" class="crimson-link">View all requirements</a>
+          </div>
+        </div>
+
+        <div class="staff-table-hint" aria-hidden="true">Swipe or scroll horizontally to view all columns.</div>
+        <div class="staff-table-wrap" role="region" aria-label="Report table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Activity</th>
+                <th>Reporting Period</th>
+                <th>Deadline</th>
+                <th>Status</th>
+                <th style="text-align:right;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="sec-dashboard-req-tbody">
+              <!-- Filled by the page script -->
+            </tbody>
+          </table>
+        </div>
+        <div class="sec-table-footer">
+          <div class="sec-showing-text" id="sec-dash-showing-text"></div>
+          <div class="sec-pagination" id="sec-dash-pagination"></div>
+        </div>
+      </section>
+
+      <!-- Latest Updates Card -->
+      <section class="card">
+        <div class="card-header-row">
+          <div class="card-title">Latest Updates</div>
+          <a href="updates.html" class="crimson-link">View all updates</a>
+        </div>
+
+        <div class="updates-feed-list" id="sec-dashboard-updates-list">
+          <!-- Filled by the page script -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <script src="../assets/js/layout.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/core.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/pages/secretary.js?v=recurrence-nav-3"></script>
+  <script src="../assets/chatbot/loader.js?v=chat-ui-3" defer></script>
+</body>
+</html>

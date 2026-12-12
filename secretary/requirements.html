@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUBAYBAY — Requirements</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=recurrence-nav-3" />
+  <link rel="stylesheet" href="../assets/css/secretary.css?v=recurrence-nav-3" />
+  <link rel="stylesheet" href="../assets/css/barangay-responsive.css?v=recurrence-nav-3" />
+</head>
+<body data-role="secretary" data-tab="requirements">
+
+  <div id="app-shell" class="app-layout">
+    <main class="main-content">
+
+      <!-- Page Header -->
+      <header class="page-header">
+        <div>
+          <h1>Requirements</h1>
+          <p class="subtitle">View assigned reporting requirements and submit reports for your barangay.</p>
+        </div>
+        <div class="header-meta"><span class="live-date"></span> 🔔</div>
+      </header>
+
+      <!-- Filter Card -->
+      <section class="card sec-filter-card">
+        <div class="sec-filter-grid">
+          <div class="sec-filter-field">
+            <label for="sec-req-search">Search activity</label>
+            <input
+              type="text"
+              id="sec-req-search"
+              class="sec-input"
+              placeholder="Search by activity name..."
+            />
+          </div>
+
+          <div class="sec-filter-field">
+            <label for="sec-req-type-filter">Event Type</label>
+            <select id="sec-req-type-filter" class="sec-select">
+                    <option value="all">All Event Types</option>
+                    <option value="MONTHLY">Monthly</option>
+                    <option value="WEEKLY">Weekly</option>
+                    <option value="YEARLY">Yearly</option>
+                    <option value="NORMAL">Normal</option>
+                  </select>
+          </div>
+
+          <div class="sec-filter-field">
+            <label for="sec-req-period-filter">Reporting Period</label>
+            <select id="sec-req-period-filter" class="sec-select">
+              <option value="all">All Reporting Periods</option>
+            </select>
+          </div>
+
+          <div class="sec-filter-field">
+            <label for="sec-req-status-filter">Status</label>
+            <select id="sec-req-status-filter" class="sec-select">
+              <option value="all">All statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Returned for Revision">For Revision</option>
+              <option value="For Captain Review">For Captain Review</option>
+              <option value="Submitted">Submitted</option>
+              <option value="Overdue">Overdue</option>
+            </select>
+          </div>
+        </div>
+      </section>
+<!-- Requirements Table Card -->
+      <section class="sec-table-card">
+        <div class="staff-table-hint" aria-hidden="true">Swipe or scroll horizontally to view all columns.</div>
+        <div class="staff-table-wrap" role="region" aria-label="Report table" tabindex="0">
+          <table class="sec-req-table">
+            <thead>
+              <tr>
+                <th style="width:20%;">Activity</th>
+                <th style="width:12%;">Event<br/>Type</th>
+                <th style="width:13%;">Reporting<br/>Period</th>
+                <th style="width:12%;">Deadline</th>
+                <th style="width:11%;">Cut-<br/>off</th>
+                <th style="width:12%;">Status</th>
+                <th style="width:20%;text-align:right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="sec-requirements-tbody">
+              <!-- Filled by the page script -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sec-table-footer">
+          <div id="sec-req-showing-text" class="sec-showing-text"></div>
+          <div id="sec-req-pagination" class="sec-pagination"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Requirement Details Modal -->
+  <div id="sec-details-modal" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3 id="sec-det-title">Requirement Details</h3>
+        <button type="button" class="modal-close-btn" id="btn-close-det-modal">&times;</button>
+      </div>
+      <div class="modal-body sec-modal-meta-box" style="margin:14px 0;">
+        <div><strong>Event Type:</strong> <span id="sec-det-type">—</span></div>
+        <div><strong>Reporting Period:</strong> <span id="sec-det-period">—</span></div>
+        <div><strong>Deadline:</strong> <span id="sec-det-deadline">—</span></div>
+        <div><strong>Cut-off Date:</strong> <span id="sec-det-cutoff">—</span></div>
+        <div><strong>Current Status:</strong> <span id="sec-det-status">—</span></div>
+        <div><strong>Attached File:</strong> <span id="sec-det-file">—</span></div>
+      </div>
+      <div class="modal-footer" style="display:flex;justify-content:flex-end;">
+        <button type="button" class="btn-outline" id="btn-close-det-footer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit / Revise Report Modal (Routes to Barangay Captain Review) -->
+  <div id="sec-submit-modal" class="modal-backdrop">
+    <div class="modal-box sec-submit-modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 id="sec-modal-title">Submit Report</h3>
+          <p class="sec-modal-subtitle">Attach your report package and forward it to the Barangay Captain for approval.</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="btn-close-sec-modal">&times;</button>
+      </div>
+
+      <form id="sec-submit-form" class="sec-submit-form">
+        <input type="hidden" id="sec-modal-req-id" />
+
+        <div class="sec-modal-meta-grid">
+          <div class="sec-meta-item">
+            <span class="sec-meta-label">Activity</span>
+            <strong class="sec-meta-value" id="sec-modal-activity">—</strong>
+          </div>
+          <div class="sec-meta-item">
+            <span class="sec-meta-label">Reporting Period</span>
+            <strong class="sec-meta-value" id="sec-modal-period">—</strong>
+          </div>
+          <div class="sec-meta-item">
+            <span class="sec-meta-label">Deadline</span>
+            <strong class="sec-meta-value" id="sec-modal-deadline">—</strong>
+          </div>
+          <div class="sec-meta-item">
+            <span class="sec-meta-label">Hard Cut-off</span>
+            <strong class="sec-meta-value" id="sec-modal-cutoff">—</strong>
+          </div>
+        </div>
+
+        <div id="sec-late-warning-box" class="sec-late-alert" style="display:none;">
+          This submission is past the deadline and will be marked <strong>Late</strong> once forwarded to DILG.
+        </div>
+
+        <div id="sec-captain-note-box" class="sec-revision-alert" style="display:none;">
+          <strong>Barangay Captain Revision Remarks:</strong>
+          <p id="sec-captain-note-text" style="margin:4px 0 0;"></p>
+        </div>
+
+        <div class="sec-form-group">
+          <label for="sec-report-file" class="sec-form-label">Upload Report File <span class="sec-form-hint">(PDF, DOC, DOCX, XLS, XLSX)</span></label>
+          <input
+            type="file"
+            id="sec-report-file"
+            class="sec-file-input"
+            accept=".pdf,.doc,.docx,.xls,.xlsx"
+            required
+          />
+        </div>
+
+        <div class="sec-form-group">
+          <label for="sec-report-notes" class="sec-form-label">Secretary Notes</label>
+          <textarea
+            id="sec-report-notes"
+            class="sec-textarea"
+            rows="3"
+            placeholder="Add notes or highlights for the Barangay Captain's review..."
+          ></textarea>
+        </div>
+
+        <div class="modal-footer sec-modal-footer">
+          <button type="button" class="btn-outline" id="btn-cancel-sec-modal">Cancel</button>
+          <button type="submit" class="btn-crimson">Submit to Captain</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="../assets/js/layout.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/core.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/pages/secretary.js?v=recurrence-nav-3"></script>
+  <script src="../assets/chatbot/loader.js?v=chat-ui-3" defer></script>
+</body>
+</html>

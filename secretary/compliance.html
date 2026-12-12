@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUBAYBAY — Compliance</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=recurrence-nav-3" />
+  <link rel="stylesheet" href="../assets/css/secretary.css?v=recurrence-nav-3" />
+  <link rel="stylesheet" href="../assets/css/barangay-responsive.css?v=recurrence-nav-3" />
+</head>
+<body data-role="secretary" data-tab="compliance">
+  <div class="app-layout" id="app-shell">
+    <!-- Sidebar injected by layout.js -->
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <h1>Compliance</h1>
+          <p class="subtitle">See how your barangay's reporting score was calculated.</p>
+        </div>
+        <div class="header-meta" style="display:flex;align-items:center;gap:14px;">
+          <span><span class="live-date"></span></span>
+          <span title="Notifications" style="font-size:16px;cursor:pointer;">🔔</span>
+        </div>
+      </header>
+
+      <!-- Barangay Context Label -->
+      <div class="sec-brgy-banner">
+        Barangay: <strong data-bind="barangay"></strong>
+      </div>
+
+      <!-- Filter Bar -->
+      <section class="card staff-compliance-filter">
+        <div class="staff-compliance-grid">
+          <div class="staff-date-field"><label for="sec-comp-period-filter">1. Reporting Period</label><select id="sec-comp-period-filter"><option value="">Select reporting period</option><option value="year">Year</option><option value="month">Month</option><option value="week">Weekly date range</option><option value="date">Specific date</option></select></div>
+          <div class="staff-date-field" id="sec-comp-year-group" hidden><label for="sec-comp-year">Year</label><input type="number" id="sec-comp-year" min="1900" max="9999" placeholder="e.g. 2026" /></div>
+          <div class="staff-date-field" id="sec-comp-month-group" hidden><label for="sec-comp-month">Month and year</label><input type="month" id="sec-comp-month" /></div>
+          <div class="staff-date-field" id="sec-comp-from-group" hidden><label for="sec-comp-from">From</label><input type="date" id="sec-comp-from" /></div>
+          <div class="staff-date-field" id="sec-comp-to-group" hidden><label for="sec-comp-to">To</label><input type="date" id="sec-comp-to" /></div>
+          <div class="staff-date-field" id="sec-comp-date-group" hidden><label for="sec-comp-date">Date</label><input type="date" id="sec-comp-date" /></div>
+          <div class="staff-date-field"><label for="sec-comp-type-filter">2. Event Type</label><select id="sec-comp-type-filter" disabled><option value="all">All Event Types</option></select></div>
+          <div class="staff-date-field"><label for="sec-comp-activity-filter">Activity</label><select id="sec-comp-activity-filter" disabled><option value="all">All Activities</option></select></div>
+        </div>
+        <p id="sec-comp-date-summary" class="staff-compliance-summary" role="status">Select a reporting period and date to view compliance results.</p>
+      </section>
+
+      <!-- 3 KPI Stat Cards -->
+      <section class="sec-comp-kpi-grid">
+        <div class="sec-kpi-card">
+          <div class="sec-kpi-label">Compliance Rate</div>
+          <div class="sec-kpi-value" id="sec-comp-rate">—</div>
+        </div>
+        <div class="sec-kpi-card">
+          <div class="sec-kpi-label">Points Earned</div>
+          <div class="sec-kpi-value" id="sec-comp-earned">—</div>
+        </div>
+        <div class="sec-kpi-card">
+          <div class="sec-kpi-label">Possible Points</div>
+          <div class="sec-kpi-value" id="sec-comp-possible">—</div>
+        </div>
+      </section>
+
+      <!-- Score Breakdown Table Card -->
+      <section class="sec-table-card">
+        <div class="sec-card-top-row">
+          <h2 class="sec-section-title">Score Breakdown</h2>
+          <a href="history.html" class="sec-crimson-link">View Submission History</a>
+        </div>
+
+        <div class="staff-table-hint" aria-hidden="true">Swipe or scroll horizontally to view all columns.</div>
+        <div class="staff-table-wrap" role="region" aria-label="Report table" tabindex="0">
+          <table class="sec-req-table">
+            <thead>
+              <tr>
+                <th>Activity</th>
+                <th>Reporting Period</th>
+                <th>Submission Result</th>
+                <th style="text-align:right;">Points Earned</th>
+                <th style="text-align:right;">Possible Points</th>
+              </tr>
+            </thead>
+            <tbody id="sec-comp-tbody">
+              <!-- Filled by the page script -->
+            </tbody>
+          </table>
+        </div>
+        <div class="sec-table-footer">
+          <div class="sec-showing-text" id="sec-comp-showing-text"></div>
+          <div class="sec-pagination" id="sec-comp-pagination"></div>
+        </div>
+
+        <p class="sec-comp-footnote">
+          Confirmed on-time submissions earn 1 point, confirmed late submissions earn 0.5 points, and missing submissions earn 0 points after the cut-off. Submissions awaiting DILG (Pending Review) and open requirements (Not yet scored) are excluded from score totals until finalized.
+        </p>
+      </section>
+    </main>
+  </div>
+  <script src="../assets/js/layout.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/core.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/pages/secretary.js?v=recurrence-nav-3"></script>
+  <script src="../assets/chatbot/loader.js?v=chat-ui-3" defer></script>
+</body>
+</html>

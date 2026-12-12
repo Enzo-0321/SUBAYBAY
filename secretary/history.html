@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUBAYBAY — Submission History</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=recurrence-nav-3" />
+  <link rel="stylesheet" href="../assets/css/secretary.css?v=recurrence-nav-3" />
+  <link rel="stylesheet" href="../assets/css/barangay-responsive.css?v=recurrence-nav-3" />
+</head>
+<body data-role="secretary" data-tab="history">
+
+  <div id="app-shell" class="app-layout">
+    <main class="main-content">
+
+      <!-- Page Header -->
+      <header class="page-header">
+        <div>
+          <h1>Submission History</h1>
+          <p class="subtitle">Track submitted reports and review feedback from DILG.</p>
+        </div>
+        <div class="header-meta"><span class="live-date"></span> 🔔</div>
+      </header>
+
+      <!-- Filter Card -->
+      <section class="sec-filter-card">
+        <div class="sec-filter-grid">
+          <div class="sec-filter-field">
+            <label for="sec-hist-search">Search activity</label>
+            <input
+              type="text"
+              id="sec-hist-search"
+              class="sec-input"
+              placeholder="Search activity..."
+            />
+          </div>
+
+          <div class="sec-filter-field">
+            <label for="sec-hist-type-filter">Event Type</label>
+            <select id="sec-hist-type-filter" class="sec-select">
+                    <option value="all">All Event Types</option>
+                    <option value="MONTHLY">Monthly</option>
+                    <option value="WEEKLY">Weekly</option>
+                    <option value="YEARLY">Yearly</option>
+                    <option value="NORMAL">Normal</option>
+                  </select>
+          </div>
+
+          <div class="sec-filter-field">
+            <label for="sec-hist-period-filter">Reporting Period</label>
+            <select id="sec-hist-period-filter" class="sec-select">
+              <option value="all">All periods</option>
+              <option value="February 2026">February 2026</option>
+              <option value="January 2026">January 2026</option>
+              <option value="March 2026">March 2026</option>
+              <option value="Q1 2026">Q1 2026</option>
+            </select>
+          </div>
+
+          <div class="sec-filter-field">
+            <label for="sec-hist-status-filter">Review Status</label>
+            <select id="sec-hist-status-filter" class="sec-select">
+              <option value="all">All statuses</option>
+              <option value="Pending Review">Pending Review</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Denied">Denied</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Submission History Table Card -->
+      <section class="sec-table-card">
+        <div class="staff-table-hint" aria-hidden="true">Swipe or scroll horizontally to view all columns.</div>
+        <div class="staff-table-wrap" role="region" aria-label="Report table" tabindex="0">
+          <table class="sec-req-table">
+            <thead>
+              <tr>
+                <th style="width:19%;">Activity</th>
+                <th style="width:12%;">Reporting<br/>Period</th>
+                <th style="width:14%;">Submitted<br/>On</th>
+                <th style="width:10%;">Timing</th>
+                <th style="width:13%;">Review Status</th>
+                <th style="width:16%;">DILG Remarks</th>
+                <th style="width:16%;text-align:right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="sec-history-tbody">
+              <!-- Filled by the page script -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sec-table-footer">
+          <div id="sec-hist-showing-text" class="sec-showing-text"></div>
+          <div class="sec-pagination"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Submission Details Modal -->
+  <div id="sec-hist-modal" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3 id="sec-hist-modal-title">Submission Details</h3>
+        <button type="button" class="modal-close-btn" id="btn-close-hist-modal">&times;</button>
+      </div>
+      <div class="modal-body sec-modal-meta-box" style="margin:14px 0;">
+        <div><strong>Activity:</strong> <span id="hist-det-activity">—</span></div>
+        <div><strong>Event Type:</strong> <span id="hist-det-type">—</span></div>
+        <div><strong>Reporting Period:</strong> <span id="hist-det-period">—</span></div>
+        <div><strong>Submitted On:</strong> <span id="hist-det-date">—</span></div>
+        <div><strong>Timing:</strong> <span id="hist-det-timing">—</span></div>
+        <div><strong>Review Status:</strong> <span id="hist-det-status">—</span></div>
+        <div><strong>Submitted File:</strong> <span id="hist-det-file">—</span></div>
+        <div><strong>DILG Remarks:</strong> <span id="hist-det-remarks">—</span></div>
+      </div>
+      <div class="modal-footer" style="display:flex;justify-content:flex-end;">
+        <button type="button" class="btn-outline" id="btn-close-hist-footer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resubmit Denied Report Modal -->
+  <div id="sec-resubmit-modal" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 520px;">
+      <div class="modal-header">
+        <h3 id="sec-resub-modal-title">Resubmit Report</h3>
+        <button type="button" class="modal-close-btn" id="btn-close-resub-modal">&times;</button>
+      </div>
+
+      <form id="sec-resubmit-form" class="modal-body">
+        <input type="hidden" id="sec-resub-id" />
+
+        <div class="sec-modal-meta-box" style="margin-top:12px;">
+          <div><strong>Activity:</strong> <span id="sec-resub-activity">—</span></div>
+          <div><strong>Reporting Period:</strong> <span id="sec-resub-period">—</span></div>
+        </div>
+
+        <div class="sec-revision-alert">
+          <strong>DILG Denial Remarks:</strong>
+          <p id="sec-resub-remarks" style="margin:4px 0 0;"></p>
+        </div>
+
+        <div class="form-group" style="margin-top:14px;">
+          <label for="sec-resub-file">Upload Revised Report File (PDF, DOCX, XLSX)</label>
+          <input
+            type="file"
+            id="sec-resub-file"
+            accept=".pdf,.doc,.docx,.xls,.xlsx"
+            required
+          />
+        </div>
+
+        <div class="form-group" style="margin-top:14px;">
+          <label for="sec-resub-notes">Resubmission Notes</label>
+          <textarea
+            id="sec-resub-notes"
+            rows="3"
+            placeholder="Describe the corrections made..."
+          ></textarea>
+        </div>
+
+        <div class="modal-footer" style="margin-top:18px;display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn-outline" id="btn-cancel-resub-modal">Cancel</button>
+          <button type="submit" class="btn-crimson">Submit Revised Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="../assets/js/layout.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/core.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/pages/secretary.js?v=recurrence-nav-3"></script>
+  <script src="../assets/chatbot/loader.js?v=chat-ui-3" defer></script>
+</body>
+</html>

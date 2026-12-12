@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUBAYBAY — Reports</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=recurrence-nav-3" />
+  <link rel="stylesheet" href="../assets/css/super-admin.css?v=recurrence-nav-3" />
+</head>
+<body data-role="super-admin" data-tab="reports">
+
+  <div id="app-shell" class="app-layout">
+    <main class="main-content">
+
+      <!-- Page Header -->
+      <header class="page-header">
+        <div>
+          <h1>Reports</h1>
+          <p class="subtitle">Generate, preview, and download barangay monitoring reports.</p>
+        </div>
+        <div class="header-meta"><span class="live-date"></span> 🔔</div>
+      </header>
+
+      <!-- Report Setup Filter Card -->
+      <section class="card report-setup-card">
+        <div class="card-title">Report Setup</div>
+
+        <div class="report-setup-grid">
+          <div class="filter-field">
+            <label for="rep-type-select">Report Type</label>
+            <select id="rep-type-select" class="select-filter">
+                    <option value="">Select report type</option>
+                    <option value="summary">Submission Summary</option>
+                    <option value="ranking">Compliance Ranking Sheet</option>
+                    <option value="delinquent">Late &amp; Delinquent Log</option>
+                  </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="rep-freq-select">Event Type</label>
+            <select id="rep-freq-select" class="select-filter">
+                    <option value="">Select event type</option>
+                    <option value="all">All Event Types</option>
+                    <option value="MONTHLY">Monthly</option>
+                    <option value="WEEKLY">Weekly</option>
+                    <option value="YEARLY">Yearly</option>
+                    <option value="NORMAL">Normal</option>
+                  </select>
+          </div>
+
+          <div class="filter-field">
+            <label>Reporting Period (Activity Deadline)</label>
+            <div class="rank-date-range">
+              <div class="rank-date-item"><label for="rep-date-from" class="rank-date-prefix">From</label><input type="date" id="rep-date-from" class="select-filter rank-date-input" required /></div>
+              <div class="rank-date-item"><label for="rep-date-to" class="rank-date-prefix">To</label><input type="date" id="rep-date-to" class="select-filter rank-date-input" required /></div>
+            </div>
+          </div>
+
+          <div class="filter-field">
+            <label for="rep-brgy-select">Barangay</label>
+            <select id="rep-brgy-select" class="select-filter">
+                    <option value="">Select barangay</option><option value="all">All barangays</option>
+                  </select>
+          </div>
+        </div>
+
+        <div class="report-setup-footer">
+          <button type="button" class="btn-crimson" id="btn-generate-report">
+             Generate Report
+          </button>
+        </div>
+      </section>
+
+      <!-- Submission Summary Output Card -->
+      <section class="card" id="report-preview-card">
+        <div class="card-header-row">
+          <div>
+            <div class="card-title" id="rep-output-title">Submission Summary</div>
+            <div class="card-sub" id="rep-output-meta"></div>
+          </div>
+
+          <div class="report-header-actions">
+            <button type="button" class="btn-outline-sm" id="btn-print-report"> Print</button>
+            <button type="button" class="btn-navy" id="btn-download-pdf"> Download PDF</button>
+          </div>
+        </div>
+
+        <div class="sa-table-hint" aria-hidden="true">Swipe or scroll horizontally to view all columns.</div>
+        <div class="sa-table-scroll" role="region" aria-label="reports table" tabindex="0">
+          <table>
+            <thead id="reports-thead"><tr>
+                <th>Barangay</th>
+                <th>Activity</th>
+                <th style="text-align:center;">On-Time</th>
+                <th style="text-align:center;">Late</th>
+                <th style="text-align:center;">Missing</th>
+              </tr></thead>
+            <tbody id="reports-tbody">
+              <!-- Filled by the page script -->
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination-bar">
+          <div id="rep-showing-text"></div>
+          <div class="pagination-controls" id="rep-pagination"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <script src="../assets/js/layout.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/core.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/pages/super-admin.js?v=recurrence-nav-3"></script>
+  <script src="../assets/chatbot/loader.js?v=chat-ui-3" defer></script>
+</body>
+</html>

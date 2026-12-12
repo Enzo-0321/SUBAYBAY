@@ -1,0 +1,10 @@
+{
+  "name": "subaybay-tests",
+  "private": true,
+  "description": "Developer-only browser-simulation tests for SUBAYBAY (do not upload to the live host)",
+  "scripts": {
+    "pages": "node pages.test.js",
+    "flows": "node flow.test.js"
+  },
+  "dependencies": { "jsdom": "^24.0.0" }
+}

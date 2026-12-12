@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUBAYBAY – Captain Requirements</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=recurrence-nav-3" />
+  <link rel="stylesheet" href="../assets/css/captain.css?v=recurrence-nav-3" />
+  <link rel="stylesheet" href="../assets/css/barangay-responsive.css?v=recurrence-nav-3" />
+</head>
+<body data-role="captain" data-tab="requirements">
+  <div class="app-layout" id="app-shell">
+    <!-- Sidebar injected by layout.js -->
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <h1>Requirements</h1>
+          <p class="subtitle">View reporting activities and deadlines assigned to your barangay.</p>
+        </div>
+        <div class="header-actions">
+          <span class="header-date" id="current-date-label"><span class="live-date"></span></span>
+          <button type="button" class="icon-btn" id="cap-notif-btn" aria-label="Notifications">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Filter Card -->
+      <section class="cap-card cap-filter-bar">
+        <div class="cap-search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            id="cap-req-search"
+            placeholder="Search reporting activities..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="cap-filter-selects">
+          <select id="cap-req-type-filter" class="cap-select" aria-label="Filter by event type">
+                    <option value="all">All Event Types</option>
+                    <option value="MONTHLY">Monthly</option>
+                    <option value="WEEKLY">Weekly</option>
+                    <option value="YEARLY">Yearly</option>
+                    <option value="NORMAL">Normal</option>
+                  </select>
+
+          <select id="cap-req-status-filter" class="cap-select" aria-label="Filter by status">
+            <option value="all">All Statuses</option>
+            <option value="Due Soon">Due Soon</option>
+            <option value="Open">Open</option>
+            <option value="Submitted">Submitted</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Requirements Table Card -->
+      <section class="cap-card cap-table-card">
+        <div class="staff-table-hint" aria-hidden="true">Swipe or scroll horizontally to view all columns.</div>
+        <div class="cap-table-wrap" role="region" aria-label="Report table" tabindex="0">
+          <table class="cap-table" id="cap-requirements-table">
+            <thead>
+              <tr>
+                <th>Activity</th>
+                <th>Event Type</th>
+                <th>Reporting Period</th>
+                <th>Deadline</th>
+                <th>Cut-off</th>
+                <th>Status</th>
+                <th class="text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="cap-requirements-tbody">
+              <!-- Filled by the page script -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cap-table-footer">
+          <span class="cap-pagination-info" id="cap-req-count-info"></span>
+          <div class="cap-pagination-controls" id="cap-req-pagination"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Requirement Details Modal -->
+  <div class="cap-modal-backdrop" id="cap-req-modal" hidden>
+    <div class="cap-modal" role="dialog" aria-modal="true" aria-labelledby="cap-req-modal-title">
+      <div class="cap-modal-header">
+        <div>
+          <span class="cap-modal-eyebrow" id="cap-req-modal-type">Requirement</span>
+          <h2 id="cap-req-modal-title">Requirement Details</h2>
+        </div>
+        <button type="button" class="cap-modal-close" id="cap-req-modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="cap-modal-body">
+        <div class="cap-detail-grid">
+          <div class="cap-detail-item">
+            <span class="cap-detail-label">Reporting Period</span>
+            <strong id="cap-req-modal-period">—</strong>
+          </div>
+          <div class="cap-detail-item">
+            <span class="cap-detail-label">Current Status</span>
+            <div id="cap-req-modal-status"></div>
+          </div>
+          <div class="cap-detail-item">
+            <span class="cap-detail-label">Target Deadline</span>
+            <strong id="cap-req-modal-deadline">—</strong>
+          </div>
+          <div class="cap-detail-item">
+            <span class="cap-detail-label">Final Cut-off</span>
+            <strong id="cap-req-modal-cutoff">—</strong>
+          </div>
+        </div>
+
+        <div class="cap-detail-section">
+          <span class="cap-detail-label">Submission Guidelines &amp; Required Attachments</span>
+          <p id="cap-req-modal-desc">
+            Upload signed accomplishment narrative, attendance sheet, and geo-tagged before-and-after documentation from the Barangay Secretary before endorsement.
+          </p>
+        </div>
+
+        <div class="cap-detail-section">
+          <span class="cap-detail-label">Secretary Preparation Status</span>
+          <p id="cap-req-modal-prep">Draft queued for Barangay Captain review.</p>
+        </div>
+      </div>
+      <div class="cap-modal-footer">
+        <button type="button" class="cap-btn-secondary" id="cap-req-modal-cancel">Close</button>
+        <a href="approvals.html" class="cap-btn-primary" id="cap-req-modal-action">Go to Report Approvals</a>
+      </div>
+    </div>
+  </div>
+  <script src="../assets/js/layout.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/core.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/pages/captain.js?v=recurrence-nav-3"></script>
+  <script src="../assets/chatbot/loader.js?v=chat-ui-3" defer></script>
+</body>
+</html>

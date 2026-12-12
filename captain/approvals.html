@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUBAYBAY – Captain Report Approvals</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=recurrence-nav-3" />
+  <link rel="stylesheet" href="../assets/css/captain.css?v=recurrence-nav-3" />
+  <link rel="stylesheet" href="../assets/css/barangay-responsive.css?v=recurrence-nav-3" />
+</head>
+<body data-role="captain" data-tab="approvals">
+  <div class="app-layout" id="app-shell">
+    <!-- Sidebar injected by layout.js -->
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <h1>Report Approvals</h1>
+          <p class="subtitle">Review reports prepared by the Barangay Secretary and approve or return them for revision.</p>
+        </div>
+        <div class="header-actions">
+          <span class="header-date" id="current-date-label"><span class="live-date"></span></span>
+          <button type="button" class="icon-btn cap-notif-dot" id="cap-notif-btn" aria-label="Notifications">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Reports Awaiting Decision Card -->
+      <section class="cap-card cap-table-card">
+        <div class="cap-card-topbar">
+          <h2>Reports Awaiting Decision</h2>
+          <span class="cap-pending-badge" id="cap-approvals-pending-badge"></span>
+        </div>
+
+        <div class="staff-table-hint" aria-hidden="true">Swipe or scroll horizontally to view all columns.</div>
+        <div class="cap-table-wrap" role="region" aria-label="Report table" tabindex="0">
+          <table class="cap-table" id="cap-approvals-table">
+            <thead>
+              <tr>
+                <th>Activity</th>
+                <th>Reporting Period</th>
+                <th>Deadline</th>
+                <th>Sent for Approval</th>
+                <th class="text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="cap-approvals-tbody">
+              <!-- Filled by the page script -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cap-table-footer">
+          <span class="cap-pagination-info" id="cap-approvals-count-info"></span>
+          <div class="cap-pagination-controls" id="cap-approvals-pagination"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Review Report Decision Modal -->
+  <div class="cap-modal-backdrop" id="cap-review-modal" hidden>
+    <div class="cap-modal cap-modal--wide" role="dialog" aria-modal="true" aria-labelledby="cap-review-modal-title">
+      <div class="cap-modal-header">
+        <div>
+          <span class="cap-modal-eyebrow" id="cap-review-modal-meta">Q1 2026 • Sent Mar 26, 2026</span>
+          <h2 id="cap-review-modal-title">Clean-up Drive Report</h2>
+        </div>
+        <button type="button" class="cap-modal-close" id="cap-review-modal-close" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="cap-modal-body">
+        <div class="cap-detail-grid">
+          <div class="cap-detail-item">
+            <span class="cap-detail-label">Prepared By</span>
+            <strong id="cap-review-prepared-by">Barangay Secretary (Binanuaan)</strong>
+          </div>
+          <div class="cap-detail-item">
+            <span class="cap-detail-label">Submission Deadline</span>
+            <strong id="cap-review-deadline">Mar 30, 2026</strong>
+          </div>
+          <div class="cap-detail-item">
+            <span class="cap-detail-label">Reporting Period</span>
+            <strong id="cap-review-period">Q1 2026</strong>
+          </div>
+          <div class="cap-detail-item">
+            <span class="cap-detail-label">Attached Package</span>
+            <strong id="cap-review-attachment">CleanUp_Drive_Q1_2026_Signed.pdf</strong>
+          </div>
+        </div>
+
+        <div class="cap-detail-section">
+          <span class="cap-detail-label">Executive Summary from Barangay Secretary</span>
+          <p id="cap-review-summary">
+            Coastal and drainage clean-up conducted across Purok 1 to Purok 5 with 68 volunteers and 42 sacks of non-biodegradable waste collected.
+          </p>
+        </div>
+
+        <div class="cap-detail-section">
+          <label for="cap-review-remarks" class="cap-detail-label">Captain Remarks / Revision Notes (required if returning)</label>
+          <textarea
+            id="cap-review-remarks"
+            class="cap-textarea"
+            rows="3"
+            placeholder="Add optional approval note or specify required revisions for the Barangay Secretary..."
+          ></textarea>
+          <p class="cap-field-error" id="cap-review-error" hidden>Please enter revision instructions before returning this report.</p>
+        </div>
+      </div>
+
+      <div class="cap-modal-footer cap-modal-footer--split">
+        <button type="button" class="cap-btn-secondary" id="cap-review-cancel-btn">Cancel</button>
+        <div class="cap-modal-action-group">
+          <button type="button" class="cap-btn-return" id="cap-review-return-btn">Return for Revision</button>
+          <button type="button" class="cap-btn-approve" id="cap-review-approve-btn">Approve &amp; Transmit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="cap-toast" id="cap-approvals-toast" hidden></div>
+  <script src="../assets/js/layout.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/core.js?v=recurrence-nav-3"></script>
+  <script src="../assets/js/pages/captain.js?v=recurrence-nav-3"></script>
+  <script src="../assets/chatbot/loader.js?v=chat-ui-3" defer></script>
+</body>
+</html>
